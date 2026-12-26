@@ -46,5 +46,8 @@ export const rel=(l,D=14,fs=1)=>{const{W,H,b}=l,zc=D>>1,g=new Uint8Array(W*H*D),
 const hace=(q,i)=>{const[n,a,m,W,H,r,e,o,t,pz,ha,tot,nec,vel,ti,gr,fs]=q,b=new Uint8Array(W*H),D=m?14:6,zc=D>>1;let p=0;for(const x of r.matchAll(/([A-D])([0-9a-z]+)/g)){const k=parseInt(x[2],36);b.fill(x[1].charCodeAt(0)-65,p,p+=k);}
   let g;if(m)g=rel({W,H,b},D,fs);else{g=new Uint8Array(W*H*D);for(let z=0;z<D;z++)for(let y=0;y<H;y++)g.set(b.subarray(y*W,y*W+W),W*(y+H*z));}
   const ins=e.map(v=>[v[0],v[1],zc,v[2]]),ous=o.map(v=>[v[0],v[1],zc]);const L={n,h:'De '+a+' (Lix)',m,W,H,D,g,ag:1,ins,ous,in:ins[0],ou:ous[0],tr:t.flatMap(v=>(m?[2,zc,D-3]:[3]).map(z=>({x:v[0],y:v[1],z}))),pz,ha,tot,nec,vel,ti,bo:m?3:0,te:i%5};L.lu=lamp(L);return L;};
-export const NI=[...PR,...LX.map((q,i)=>()=>hace(q,i))];
-export const ME=[...PR.map(f=>{const L=f();return{n:L.n,m:L.m,g:0};}),...LX.map(q=>({n:q[0],m:q[2],g:q[15]}))];
+const ZN=['El hall','El departamento','El patio','La casona','El arbol gigante','La iglesia','El tunel','El hospital','La vereda del banco','La calle','El backrooms','La boveda','El basural','La carcel'];
+let ZB=null;export const cargaZ=async b=>{b??=await fetch(new URL('zonas.bin',import.meta.url)).then(r=>{if(!r.ok)throw Error('zonas');return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();});const n=new DataView(b).getUint32(0,true);ZB={l:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),b,o:4+n};};
+const zon=i=>{const{o,...q}=ZB.l[i];return{...q,tr:q.tr.map(t=>({...t})),lu:q.lu||[],g:new Uint8Array(ZB.b.slice(ZB.o+o,ZB.o+o+q.W*q.H*q.D))};};
+export const NI=[...PR,...LX.map((q,i)=>()=>hace(q,i)),...ZN.map((n,i)=>()=>zon(i))];
+export const ME=[...PR.map(f=>{const L=f();return{n:L.n,m:L.m,g:0};}),...LX.map(q=>({n:q[0],m:q[2],g:q[15]})),...ZN.map(n=>({n,m:1,g:3,z:1}))];

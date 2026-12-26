@@ -2,12 +2,12 @@ import*as T from'../../js/lib/Three/three.module.min.js';
 import{PU,PO,CL,LP,HA}from'./Mapa.js';
 const{sin,cos,PI,min,max,abs,hypot,exp,random:RN}=Math,U=u=>new URL(u,import.meta.url).href,X1=new T.Vector3(1,0,0),Y1=new T.Vector3(0,1,0),Z1=new T.Vector3(0,0,1);
 export const CO=['#c0392b','#2e86de','#27ae60','#e1a325','#8e44ad','#16a085','#d35495','#8a9aa5'];
-const abre=async u=>{const r=await fetch(U(u));if(!r.ok)throw Error(u);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
-const cabe=b=>{const n=new DataView(b).getUint32(0,true);return[JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),4+n];};
+export const abre=async u=>{const r=await fetch(U(u));if(!r.ok)throw Error(u);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
+export const cabe=b=>{const n=new DataView(b).getUint32(0,true);return[JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),4+n];};
 export async function CA1(av){
   let n=0;const p=x=>x.then(r=>(av(++n/4),r)),[a,e,...g]=await Promise.all(['mapa','obj','pers','gente'].map(x=>p(abre(x+'.bin?v=2')))),[c,o]=cabe(a);return{c,o,a,e,P:g.map(b=>[...cabe(b),b])};
 }
-const geo=(b,o,h)=>{
+export const geo=(b,o,h)=>{
   const c=h.c,p=new Uint16Array(b,o+h.p,c*3),u=new Uint16Array(b,o+h.u,c*2),P=new Float32Array(c*3),V=new Float32Array(c*2),g=new T.BufferGeometry();
   for(let i=0;i<c*3;i++)P[i]=h.m[i%3]+h.s[i%3]*p[i]/65535;for(let i=0;i<c*2;i++)V[i]=h.um[i%2]+h.us[i%2]*u[i]/65535;
   g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(b,o+h.q,c*3),3,true));g.setAttribute('uv',new T.BufferAttribute(V,2));

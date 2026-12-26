@@ -2,10 +2,11 @@ export const HA=[['trepar','🧗','Trepar','Sube paredes'],['parag','☂️','Pa
 export const DI=[[1,0],[0,1],[-1,0],[0,-1]],TPS=15,CM=20;
 const {floor,abs,min,max,hypot,sign}=Math,TR=new Set(['anda','lado','diag','cava','pone']);
 export const SO1=L=>(x,y,z)=>x<0||z<0||x>=L.W||z>=L.D?true:y<0||y>=L.H?false:L.g[x+L.W*(y+L.H*z)]>0;
+const DU=v=>v===3||v===5;
 export const AP=(L,o)=>{
   let n=0;const[c,a,b,d,e,f,h]=o,{W,H,D,g}=L;
-  if(c===9){const r=e;for(let z=max(0,d-r);z<=min(D-1,d+r);z++)for(let y=max(0,b-r);y<=min(H-1,b+r);y++)for(let x=max(0,a-r);x<=min(W-1,a+r);x++){if(hypot(x-a,y-b,L.m?z-d:0)>r+.3)continue;const i=x+W*(y+H*z);if(g[i]&&g[i]!==3){g[i]=0;n++;}}return n;}
-  for(let z=max(0,min(d,h));z<=min(D-1,max(d,h));z++)for(let y=max(0,min(b,f));y<=min(H-1,max(b,f));y++)for(let x=max(0,min(a,e));x<=min(W-1,max(a,e));x++){const i=x+W*(y+H*z);if(c?!g[i]:g[i]&&g[i]!==3){g[i]=c;n++;}}
+  if(c===9){const r=e;for(let z=max(0,d-r);z<=min(D-1,d+r);z++)for(let y=max(0,b-r);y<=min(H-1,b+r);y++)for(let x=max(0,a-r);x<=min(W-1,a+r);x++){if(hypot(x-a,y-b,L.m?z-d:0)>r+.3)continue;const i=x+W*(y+H*z);if(g[i]&&!DU(g[i])){g[i]=0;n++;}}return n;}
+  for(let z=max(0,min(d,h));z<=min(D-1,max(d,h));z++)for(let y=max(0,min(b,f));y<=min(H-1,max(b,f));y++)for(let x=max(0,min(a,e));x<=min(W-1,max(a,e));x++){const i=x+W*(y+H*z);if(c?!g[i]:g[i]&&!DU(g[i])){g[i]=c;n++;}}
   return n;
 };
 export const vale=(L,o)=>Array.isArray(o)&&o.length===7&&o.every(Number.isInteger)&&(o[0]===0||o[0]===4||o[0]===9)&&o.slice(1).every(v=>v>=-9&&v<=200)&&(o[0]===9?o[4]<=5&&o[4]>0:abs(o[4]-o[1])<=8&&abs(o[5]-o[2])<=8&&abs(o[6]-o[3])<=8);
@@ -14,7 +15,7 @@ export function SM1(L,ev=()=>{},op=()=>{}){
   const fr=(x,y,z)=>!so(x,y,z)&&!so(x,y+1,z);
   const caj=(r,x0,x1,y0,y1,c=0)=>{const[dx,dz]=DI[r.d],k=L.m?1:0;if(!L.m)return[c,r.x+dx*x0,r.y+y0,c?r.z-1:0,r.x+dx*x1,r.y+y1,c?r.z+1:L.D-1];
     return dx?[c,r.x+dx*x0,r.y+y0,r.z-k,r.x+dx*x1,r.y+y1,r.z+k]:[c,r.x-k,r.y+y0,r.z+dz*x0,r.x+k,r.y+y1,r.z+dz*x1];};
-  const hay=(o,q)=>{for(let z=min(o[3],o[6]);z<=max(o[3],o[6]);z++)for(let y=min(o[2],o[5]);y<=max(o[2],o[5]);y++)for(let x=min(o[1],o[4]);x<=max(o[1],o[4]);x++){if(x<0||z<0||x>=L.W||z>=L.D||y<0||y>=L.H){if(q===3&&(x<0||z<0||x>=L.W||z>=L.D))return true;continue;}const v=L.g[x+L.W*(y+L.H*z)];if(q===3?v===3:v>0)return true;}return false;};
+  const hay=(o,q)=>{for(let z=min(o[3],o[6]);z<=max(o[3],o[6]);z++)for(let y=min(o[2],o[5]);y<=max(o[2],o[5]);y++)for(let x=min(o[1],o[4]);x<=max(o[1],o[4]);x++){if(x<0||z<0||x>=L.W||z>=L.D||y<0||y>=L.H){if(q===3&&(x<0||z<0||x>=L.W||z>=L.D))return true;continue;}const v=L.g[x+L.W*(y+L.H*z)];if(q===3?DU(v):v>0)return true;}return false;};
   const S={R:[],T:0,sal:0,mue:0,ha:[...L.ha],vel:L.vel,sp:0,cu:0,nuke:0,ins:L.ins||[L.in],ous:L.ous||[L.ou],pz:L.pz||[],so,tr:L.tr.map(t=>({...t,c:0})),
     nace(o={}){const e=S.ins[S.cu%S.ins.length],r={i:S.R.length,x:e[0],y:e[1],z:e[2],d:e[3],j:'cae',c:0,f:0,tr:0,pa:0,ex:0,n:0,v:1,...o};S.R.push(r);return r;},
     bien(r,h){if(!r||!r.v)return false;if(h===0)return!r.tr;if(h===1)return!r.pa;if(h===2)return!r.ex;const j=HA[h][0];return TR.has(r.j)&&r.j!==j;},
@@ -47,7 +48,7 @@ export function SM1(L,ev=()=>{},op=()=>{}){
         const nx=x+dx,nz=z+dz;if(fr(nx,y+1,nz)){r.x=nx;r.z=nz;r.y=y+1;r.j='anda';}else r.y++;
       }else if(r.j==='cava'){
         if(r.c<5)return;r.c=0;const o=L.m?[0,x-1,y-1,z-1,x+1,y-1,z+1]:[0,x-1,y-1,0,x+1,y-1,L.D-1];
-        if(so(x,y-1,z)&&L.g[x+L.W*(y-1+L.H*z)]===3){r.j='anda';ev('duro',x,y,z);return;}if(!so(x,y-1,z))return cae();pl(r,o);r.y--;
+        if(so(x,y-1,z)&&DU(L.g[x+L.W*(y-1+L.H*z)])){r.j='anda';ev('duro',x,y,z);return;}if(!so(x,y-1,z))return cae();pl(r,o);r.y--;
       }else if(r.j==='lado'){
         if(r.c<4)return;r.c=0;if(hay(caj(r,1,1,0,1),3)){r.j='anda';ev('duro',x,y,z);return;}
         if(!hay(caj(r,1,4,0,1)))if(++r.n>1||r.k){r.j='anda';r.k=0;return;}
@@ -74,6 +75,7 @@ export function JU1(L,S,ev=()=>{}){
   const so=S.so,A=.42,AL=1.75;
   const P={x:L.in[0]+.5,y:L.in[1],z:L.in[2]+.5,vx:0,vy:0,vz:0,a:-L.in[3]*Math.PI/2,s:false,tr:0,pa:0,fr:0,ex:0,v:1,h:L.in[1],r:null,tre:0,sa:0,j:'anda',ot:[]};
   const cho=(x,y,z)=>{for(let k=floor(z-A);k<=floor(z+A);k++)for(let j=floor(y+.001);j<=floor(y+AL);j++)for(let i=floor(x-A);i<=floor(x+A);i++)if(so(i,j,k))return true;for(const q of P.ot)if(abs(x-q.x)<A+.7&&abs(z-q.z)<A+.7&&y<q.y+1.9&&y+AL>q.y&&!(abs(P.x-q.x)<A+.6&&abs(P.z-q.z)<A+.6&&P.y<q.y+1.8&&P.y+AL>q.y))return true;return false;};
+  P.pisa=()=>{if(!P.v)return false;P.v=0;P.r=null;P.fr=P.ex=P.tr=P.pa=0;P.vx=P.vz=P.vy=0;P.j='plana';return true;};P.alza=o=>{Object.assign(P,o);P.v=1;P.j='anda';P.vx=P.vz=P.vy=0;P.h=P.y;};
   P.muere=k=>{if(!P.v)return;P.v=0;P.r=null;P.j=k;ev('muere',floor(P.x),floor(P.y),floor(P.z),k,P);};
   const pie=()=>{const y=floor(P.y+.05);let b=null,m=9;for(let k=floor(P.z-A);k<=floor(P.z+A);k++)for(let i=floor(P.x-A);i<=floor(P.x+A);i++)if(so(i,y-1,k)&&!so(i,y,k)&&!so(i,y+1,k)){const d=hypot(i+.5-P.x,k+.5-P.z);if(d<m){m=d;b=[i,y,k];}}return b;};
   const gasta=h=>ev('gasta',P.x,P.y,P.z,h,P);
