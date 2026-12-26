@@ -10,13 +10,13 @@ import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js
 import{MN1}from'../../js/lib/Mando.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor,random:RN}=Math,NF=Number.isFinite;
-const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie8',DV=14,EN=['pu','tr','va','it','co','cp','rd'];
+const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie9',DV=14,EN=['pu','tr','va','it','co','cp','rd'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const SK='https://sketchfab.com/3d-models/';
 const CR=[['Calle','PolyNeast','abandoned-horror-city-night-street-for-game-d5531eaf5759476db548fd44daa1022a'],['Departamentos','SrMonteiro','apartments-6b81c0e9b2b34f9f892670a673f254db'],['Backrooms','carlcapu9','backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed'],['Casona','Renend Studio','modular-vintage-living-room-game-ready-pbr-d83c3f837bae4c9aa52fafc476500386'],['Guardia','Willy Decarpentrie','biped-robot-801d2a245e4a4405a0c2152b35b5e486'],['Custodio','ILUSHANDRO','combat-robot-55fe65bbb4074979ac0cb44850df4ddc'],['Luison','Pigcraft','skinless-hound-exposed-muscle-beast-571d10257011423fa4c4d450e36b350c'],['Risa','Bento','smily-horror-monster-3d3fc31eddaa409a8f2df564823154e1'],['La Dama','PurplePoint','terrifying-hooded-horror-woman-f59d17be392f4494a5b85d927df48ffd'],['El Quemado','GerardoA400','horror-monster-1dbd7d0a89274df08697314d694e090a'],['Perro robot','Renata Mishra','robot-dog-png-to-stl-snapshapy-3a232aaec1df4de49b53d756dc01eeed'],['Barriles','Sousinho','post-apocalyptic-toxic-waste-barrel-15b7ca261f874c568905ba2cf768c29e'],['Diarios','karlwirbelwind','cc0-newspaper-stack-ready-to-unity-hdrp-c4311a0b918643af97904e10c7a34efc'],['Maletin','TampaJoey','briefcase-with-money-low-poly-game-ready-875a8474ced44d59944371da837a23ba'],['Candado','NollieInward','game-ready-pbr-padlock-ffa837e22c384798956385c1deefaa15'],['KP Saurio','Marcel Schanz','tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'],['Uzi','creationwasteland','uzi-fde60adc8aff4c61b6a8bea1f9e0743f']];
 
 export async function NS1(J){
-  let fin=false,V=null,M,O,R=null,N=null,ES=null,modo='menu',sala='',solo=false,yo=null,id=0,ul=0,ac=0,ta=0,te=0,t1=0,pf=null,mz={n:0,s:0,t:0,f:0},jf='yo',caj='',atras=null,ocup=false,us=null,usT=0,gira=-1,mir=null,ro={k:0},cd={},pel=0,vis=0,an0=0,pcab=0,llego=0,lj=0,avL=0,CS={it:[],la:[],no:[],ra:[],si:[]},LT=[],ra=0,rt=14,zn='',jd=0,ltr=0,nt=null,som=null,sot=50,pas=null,RU=[];
+  let fin=false,V=null,M,O,R=null,N=null,ES=null,modo='menu',sala='',solo=false,yo=null,id=0,ul=0,ac=0,ta=0,te=0,t1=0,pf=null,mz={n:0,s:0,t:0,f:0},jf='yo',caj='',atras=null,ocup=false,us=null,usT=0,gira=-1,mir=null,ro={k:0},cd={},pel=0,vis=0,an0=0,pcab=0,lj=0,avL=0,CS={it:[],la:[],no:[],ra:[],si:[]},LT=[],ra=0,rt=14,zn='',jd=0,ltr=0,nt=null,som=null,sot=50,pas=null,RU=[];
   const HI=new Set();
   const GE=new Map(),B=new Map(),SO=SN1(),VZ=VZ1({ctx:()=>SO.salida,on:()=>micro(),cerca:4,lejos:24}),TE=new Set(),TA={x:0,y:0,co:0,ag:0},RT={n:0,id:null,b:0},pt={},cam={x:0,y:1.6,z:29,yaw:0,pitch:0},LI0=[];
   const T=()=>RD_T()/1e3,LO=(e,f,g,o)=>{e.addEventListener(f,g,o);LI0.push(()=>e.removeEventListener(f,g,o));};
@@ -157,14 +157,13 @@ export async function NS1(J){
   };
 
   const empieza=()=>{
-    const tar=!llego&&T()-ES.t0>12;caj='';lj=0;me.replaceChildren();me.classList.remove('on');
+    const tar=T()-ES.t0>12;caj='';lj=0;me.replaceChildren();me.classList.remove('on');
     const L=(CS=cosas(M,floor(ES.t0*10)%1e9|0),LT=CS.la.map(([x,z])=>({x,z,y:M.alt(x,z)??0,vx:0,vz:0,ro:0,tu:0,s:0})),V.objetos(CS,ES,D.c.co),zn='',[yoI(),...gente().map(b=>b.id)].sort()),p=(L.forEach((k,i)=>{const b=B.get(k);if(b){b.pj=i+floor(ES.t0);V.saca(k);}}),PO.ini[L.indexOf(yoI())%PO.ini.length]),q=M.cerca(p[0],p[1],2);
-    yo=Object.assign(quieto(),{id:'yo',j:1,ga:0,hp:100,bat:100,est:100,bo:0,me:0,vi:0,cg:{},x:q[0],z:q[1],luz:true});yo.y=M.alt(yo.x,yo.z)??.05;if(tar){yo.muerto=yo.mira=true;yo.luz=false;}
-    mir=null;TA.ag=TA.co=0;pone();cd={mat:T()+30,pie:T()+8,tr:T()+15};for(const b of B.values()){b.muerto=b.esc=false;b.bf.length=0;}if(jf!=='yo')O.nace();
-    J.classList.add('NS_JU');J.classList.toggle('NS_AS',soyA());agarra();llego=1;
+    yo=Object.assign(quieto(),{id:'yo',j:1,ga:0,hp:100,bat:100,est:100,bo:0,me:0,vi:0,cg:{},x:q[0],z:q[1],luz:true});yo.y=M.alt(yo.x,yo.z)??.05;if(tar){const o=yo;o.inv=performance.now()+6000;setTimeout(()=>{if(yo!==o||o.me>1)return;const l=c=>O.L.reduce((n,m)=>m.T.pe||m.st>2?n:min(n,hypot(m.x-c[0],m.z-c[1])),99),c=PO.ini.reduce((a,b)=>l(b)>l(a)?b:a);[o.x,o.z]=M.cerca(c[0],c[1],2);},500);}
+    mir=null;TA.ag=TA.co=0;pone();cd={mat:T()+30,pie:T()+8,tr:T()+15};for(const b of B.values()){b.muerto=b.esc=false;b.mira=true;b.bf.length=0;}if(jf!=='yo')O.nace();
+    J.classList.add('NS_JU');J.classList.toggle('NS_AS',soyA());agarra();
     RU=CS.si.map(({t,p})=>({t,x:p[0],z:p[1],y:p[2],a:RN()*6,vx:0,vz:0,ro:0,ya:0}));cierraN();som=pas=null;sot=T()+45+RN()*30;
-    if(tar)aviso('La partida ya empezo, miras hasta la proxima',5000);
-    else if(soyA())aviso('🔪 Sos el ASESINO. Que nadie llegue a la iglesia',5000);
+    if(soyA())aviso('🔪 Sos el ASESINO. Que nadie llegue a la iglesia',5000);
     else if(!LS('NS_TU')&&(LS('NS_TU','1'),1))aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C esconderse · Clic tira la botella',7000);
     voces();
   };
@@ -255,7 +254,7 @@ export async function NS1(J){
   const DW=new DataView(new ArrayBuffer(32)),D2=new DataView(new ArrayBuffer(2+11*O.L.length));
   const manda=()=>{
     if(!R||solo||modo==='menu')return;const o=yo||quieto();DW.setUint8(0,1);DW.setFloat64(1,performance.now()/1e3);[o.x,o.z,o.yaw].forEach((v,i)=>DW.setFloat32(9+i*4,v));DW.setInt8(21,CL(o.pitch*80,-127,127));DW.setUint8(22,CL(o.v*30,0,255));
-    DW.setUint8(23,(o.luz?1:0)|(o.agacha?2:0)|(o.esc?4:0)|(o.muerto?8:0)|(o.fus?16:0)|(o.mira?32:0)|(VZ.on&&VZ.habla()?64:0)|(ES?128:0));DW.setUint8(24,o.oculto||0);DW.setUint8(25,o.at>0?1:0);DW.setUint8(26,ES?.f==='juego'?1:0);R.rapido(new Uint8Array(DW.buffer.slice(0,27)));
+    DW.setUint8(23,(o.luz?1:0)|(o.agacha?2:0)|(o.esc?4:0)|(o.muerto?8:0)|(o.fus?16:0)|(VZ.on&&VZ.habla()?64:0)|(ES?128:0));DW.setUint8(24,o.oculto||0);DW.setUint8(25,o.at>0?1:0);DW.setUint8(26,ES?.f==='juego'&&yo&&!yo.mira?1:0);R.rapido(new Uint8Array(DW.buffer.slice(0,27)));
     if(jf==='yo'&&ES?.f==='juego'){D2.setUint8(0,2);D2.setUint8(1,ES.sal);O.L.forEach((m,i)=>{const q=2+i*11;D2.setUint8(q+10,m.ak||0);D2.setInt16(q,m.x*100);D2.setInt16(q+2,m.z*100);D2.setInt8(q+4,m.yaw*40);D2.setInt8(q+5,CL(m.v*20,-127,127));D2.setUint8(q+6,m.st|(m.fi?8:0)|(m.at>0?16:0)|(m.ap1>.05?32:0)|(m.ob?64:0));D2.setUint8(q+7,m.T.vi?max(0,m.hp/m.T.vi*255):0);D2.setUint8(q+8,min(255,max(0,m.te*4)));D2.setInt8(q+9,CL(m.ap*80,-127,127));});R.rapido(new Uint8Array(D2.buffer.slice(0)));}
   };
   const llega=(p,u)=>{
@@ -264,10 +263,10 @@ export async function NS1(J){
       O.L.forEach((m,i)=>{const q=2+i*11,x=d.getInt16(q)/100,z=d.getInt16(q+2)/100,f=d.getUint8(q+6),s=min(4,f&7);if(abs(x)>95||abs(z)>95)return;const e=!!d.getUint8(1)&&m.t==='kp'?.42:m.t==='kp'?.26:1;m.es=e;if(!m.re||hypot(x-m.x,z-m.z)>6||m.st===3){m.x=x;m.z=z;}m.re={x,z,a:d.getInt8(q+4)/40,v:d.getInt8(q+5)/20,t:n};m.st=s;m.fi=f&8?1:0;if(f&16){if(!(m.at>0)&&!m.atk)m.at=.6;m.atk=1;}else m.atk=0;m.ap1=f&32?1:0;m.obv=!!(f&64);if(m.T.vi)m.hp=d.getUint8(q+7)/255*m.T.vi;m.te=d.getUint8(q+8)/4;m.ak=min(8,d.getUint8(q+10));m.ap=d.getInt8(q+9)/80;});return;
     }
     if(u[0]!==1||u.length!==27)return;const t=d.getFloat64(1),x=d.getFloat32(9),z=d.getFloat32(13),a=d.getFloat32(17),f=d.getUint8(23);if(![t,x,z,a].every(NF)||abs(x)>95||abs(z)>95||abs(a)>7)return;
-    g.vi=n;g.es=!!(f&128);let b=B.get(p);if(!b){b=Object.assign(quieto(),{id:p,j:1,col:col(p),bf:[],of:null,x,z,yaw:a});b.et=el('div','NS_N');b.et.style.display='none';hu.append(b.et);B.set(p,b);if(caj==='espera')espera();}
+    g.vi=n;g.es=!!(f&128);let b=B.get(p);if(!b){b=Object.assign(quieto(),{id:p,j:1,col:col(p),bf:[],of:null,x,z,yaw:a,mira:true});b.et=el('div','NS_N');b.et.style.display='none';hu.append(b.et);B.set(p,b);if(caj==='espera')espera();}
     if(b.fuera){b.fuera=false;b.bf.length=0;b.of=null;}b.vi=n;const e=n/1e3-t;b.of=b.of==null||abs(e-b.of)>2?e:min(b.of+.0006,e);if(b.bf.length&&t<=b.bf.at(-1).t)return;b.bf.push({t,x,z,a});if(b.bf.length>12)b.bf.shift();
-    const ju=d.getUint8(26);b.pitch=d.getInt8(21)/80;b.v=d.getUint8(22)/30;b.luz=!!(f&1);b.agacha=!!(f&2);b.fus=!!(f&16);b.mira=!!(f&32);b.hab=!!(f&64);b.oculto=min(AR.length,d.getUint8(24));if(d.getUint8(25)&&!(b.at>0)&&n-(b.atn||0)>900){b.at=1;b.atn=n;}
-    if(ju&&ES?.f==='juego'){b.esc=!!(f&4);const mu=!!(f&8);if(mu&&!b.muerto&&!b.mira&&yo)cayo(b);if(!mu&&b.muerto&&!b.mira&&yo)nota('💪 '+nom(p)+' se levanto');b.muerto=mu;}
+    const ju=d.getUint8(26);b.pitch=d.getInt8(21)/80;b.v=d.getUint8(22)/30;b.luz=!!(f&1);b.agacha=!!(f&2);b.fus=!!(f&16);b.hab=!!(f&64);b.oculto=min(AR.length,d.getUint8(24));if(d.getUint8(25)&&!(b.at>0)&&n-(b.atn||0)>900){b.at=1;b.atn=n;}
+    if(ju&&ES?.f==='juego'){b.mira=false;b.esc=!!(f&4);const mu=!!(f&8);if(mu&&!b.muerto&&!b.mira&&yo)cayo(b);if(!mu&&b.muerto&&!b.mira&&yo)nota('💪 '+nom(p)+' se levanto');b.muerto=mu;}
   };
   const ajeno=(b,dt)=>{
     const n=performance.now();if(n-b.vi>4000){b.fuera=true;b.et.style.display='none';return;}b.at=max(0,b.at-dt*1.6);
@@ -300,7 +299,7 @@ export async function NS1(J){
     return R;
   };
   const vuelve=()=>{
-    SU();if(atras){const f=atras;atras=null;f();}VZ.calla();if(R)R.salir();solo=false;sala='';modo='menu';ES=ant=null;llego=0;for(const[p,b]of B){b.et.remove();V.saca(p);}B.clear();GE.clear();yo=null;TE.clear();ro={k:0};jf='yo';PU.forEach((_,i)=>M.puerta(i,0));O.nace();
+    SU();if(atras){const f=atras;atras=null;f();}VZ.calla();if(R)R.salir();solo=false;sala='';modo='menu';ES=ant=null;for(const[p,b]of B){b.et.remove();V.saca(p);}B.clear();GE.clear();yo=null;TE.clear();ro={k:0};jf='yo';PU.forEach((_,i)=>M.puerta(i,0));O.nace();
     J.classList.remove('NS_JU','NS_AS');document.body.classList.remove('NS_ON');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   };
   const juega=async(f,t)=>{
