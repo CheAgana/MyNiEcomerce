@@ -56,7 +56,7 @@ Resuscripcion a la mierda de PWA de iOS en [centralPage](/web/paginas/centralPag
 
 Espero que te sea útil. Si lo mejorás me gustaria ver tambien 🥺👉👈
 
-Respetá la [licencia](LICENCE.md): código público, gratis para usar y modificar, no para revender ni ponerle publicidad. Si usás IA, que lea [AGENTS.md](AGENTS.md).
+Respetá la [licencia](LICENCE.md): código público, gratis para usar y modificar, no para revender ni cobrar por el acceso. Si usás IA, que lea [AGENTS.md](AGENTS.md).
 
 --- 
 
