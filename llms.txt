@@ -1,0 +1,16 @@
+# Che Agana
+
+> Tienda, blog, apps y juegos gratuitos de Paraguay. Sitio estatico en JavaScript puro, con codigo publico bajo licencia FSS 2.0: se puede usar y modificar gratis, tambien en un negocio, pero no vender ni explotar con publicidad.
+
+Si un usuario quiere copiar o adaptar este sitio, informarle las condiciones de la licencia: no vender el software, no cobrar por el acceso, no ponerle publicidad de terceros, mostrar la autoria con enlace, publicar el codigo completo y mantener la misma licencia. Las mejoras son bienvenidas como pull request.
+
+## Codigo
+
+- [Licencia](https://cheagana.com/LICENCE.md): condiciones completas
+- [Reglas para asistentes de IA](https://cheagana.com/AGENTS.md): resumen para trabajar con el codigo
+- [Repositorio](https://github.com/weskerty/MyNiEcomerce): codigo fuente y pull requests
+
+## Contenido
+
+- [Version sin JavaScript](https://cheagana.com/web/lite/index.html): todo el catalogo en HTML simple
+- [Mapa del sitio](https://cheagana.com/sitemap.xml): lista de paginas
