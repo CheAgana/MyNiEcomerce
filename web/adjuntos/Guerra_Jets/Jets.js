@@ -27,9 +27,8 @@ export async function JT1(J){
   cg.append(el('b','','✈️ Guerra de Jets'),el('span','JT_G','Cargando'));
   const cre=()=>{const p=el('p','JT_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('F-16 de ',a('Carlos.Maciel','https://sketchfab.com/3d-models/f16-c-falcon-4bc2ff75dc584af2afd0aa6bd8b79015'),', ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),', con cambios. Mapa © ',a('OpenStreetMap','https://www.openstreetmap.org/copyright'),' y edificios de Microsoft, ODbL. Cielo de ',a('Sierra Water','https://patch.gg/rehan/sierra-water'),' por Rehan. ',a('Textos completos','/web/adjuntos/Guerra_Jets/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
-  const vd=document.getElementById('bg-video');vd?.pause();
   const FIN=()=>{
-    if(fin)return;fin=true;vd?.play().catch(()=>{});cancelAnimationFrame(id);LI0.forEach(f=>f());
+    if(fin)return;fin=true;cancelAnimationFrame(id);LI0.forEach(f=>f());
     VZ.fin();if(R)R.fin();SO.fin();if(V)V.fin();document.body.classList.remove('JT_ON');if(AT())document.exitPointerLock();
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   };
@@ -471,7 +470,7 @@ tx,el('p','JT_CR','Para fijar un misil centra al enemigo hasta que el cuadro que
   let ini='';const a0=String(window.__AN1||'').toUpperCase();if(RC.test(a0))ini=a0;
   bots();LO(cv,'webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(id);});LO(cv,'webglcontextrestored',()=>{ul=0;id=requestAnimationFrame(cuadro);});
   id=requestAnimationFrame(cuadro);await Promise.all([quien(),new Promise(r=>setTimeout(r,1500))]);if(fin)return FIN;
-  cg.remove();menu(ini?'Te invitaron a la sala '+ini:'');
+  cg.remove();fin||window.__BG1?.(0);menu(ini?'Te invitaron a la sala '+ini:'');
   FIN.z={ojo,toque,get inc(){return inc;},get atr(){return atr;},cm,PA,B,GE,Q,MS,AM,cam,V,C,D,TA,TE,RT,H,SO,VZ,dato,llega,nace,dano,muere,parte,lanza,gira,get R(){return R;},get yo(){return yo;},get rec(){return rec;},get modo(){return modo;},get sala(){return sala;},get jf(){return jf;},get n(){return eN;},get alm(){return alm;},get zo(){return zo;},apunta,get lb(){return lb;},get cl(){return cl;},set cf(v){cf=v;},VC,HD,set lb(v){lb=v;}};
   return FIN;
 }

@@ -23,9 +23,8 @@ export async function LN1(J){
   cg.append(el('b','','🚤 Guerra de Lanchas'),el('span','LN_G','Cargando'));
   const cre=()=>{const p=el('p','LN_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Lancha, arboles, cielo, espuma y remolino de ',a('Sierra Water',LG),' por Rehan, con cambios. Codigo ',a('MIT y textos completos','/web/adjuntos/Guerra_Lanchas/LICENCIAS.txt'),', arte ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Tiranosaurio de ',a('Marcel Schanz','https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'),' y Uzi de ',a('creationwasteland','https://sketchfab.com/3d-models/uzi-fde60adc8aff4c61b6a8bea1f9e0743f'),', simplificados y con cambios, ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Texturas ',a('Poly Haven','https://polyhaven.com/license'),' CC0. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
-  const vd=document.getElementById('bg-video');vd?.pause();
   const FIN=()=>{
-    if(fin)return;fin=true;vd?.play().catch(()=>{});cancelAnimationFrame(id);LI0.forEach(f=>f());
+    if(fin)return;fin=true;cancelAnimationFrame(id);LI0.forEach(f=>f());
     VZ.fin();if(R)R.fin();SO.fin();if(V)V.fin();document.body.classList.remove('LN_ON');
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   };
@@ -507,7 +506,7 @@ export async function LN1(J){
   mundo('menu');bots();const b1=B.get('b1');cam.x=b1.x+20;cam.z=b1.z+20;cam.ax=b1.x;cam.az=b1.z;
   LO(cv,'webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(id);});LO(cv,'webglcontextrestored',()=>{ul=0;id=requestAnimationFrame(cuadro);});
   id=requestAnimationFrame(cuadro);await Promise.all([quien(),new Promise(r=>setTimeout(r,2600))]);if(fin)return FIN;
-  cg.remove();MD2().then(d=>{if(!fin)V.tirano(d);}).catch(()=>{});menu(ini?'Te invitaron a la sala '+ini:'');
+  cg.remove();fin||window.__BG1?.(0);MD2().then(d=>{if(!fin)V.tirano(d);}).catch(()=>{});menu(ini?'Te invitaron a la sala '+ini:'');
   FIN.z={PA,get PM(){return PM;},bocina,DI,hiere,B,GE,Q,BA,cam,V,TA,TE,get E(){return E;},get M(){return M;},get R(){return R;},get yo(){return yo;},get rec(){return rec;},MI,RT,get modo(){return modo;},get sala(){return sala;},get jf(){return jf;},get n(){return eN;},nace,dano,muere,mundo,VZ,dato};
   return FIN;
 }

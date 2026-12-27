@@ -33,8 +33,7 @@ export async function CA1(J){
   const Bt=(c,t,n)=>{const b=el('button','CA_B '+c,t);b.type='button';b.setAttribute('aria-label',n);return b;};
   const bm=Bt('CA_BM','⚙️','Menu'),bc=Bt('CA_BC','💬','Chat'),bv=Bt('CA_BV','🎤','Microfono'),bj=Bt('CA_BJ','🧑','Jugadores');
   hu.append(vi,pa,H.ni,H.ra,H.no,H.av,H.je,bm,bc,bv,bj);
-  const vd=document.getElementById('bg-video');vd?.pause();
-  const FIN=()=>{if(fin)return;fin=true;vd?.play().catch(()=>{});cancelAnimationFrame(id);LI0.forEach(f=>f());VZ.fin();VV.fin();for(const k in RR)RR[k].fin();SO.cierra();V?.fin();document.body.classList.remove('CA_ON');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});};
+  const FIN=()=>{if(fin)return;fin=true;cancelAnimationFrame(id);LI0.forEach(f=>f());VZ.fin();VV.fin();for(const k in RR)RR[k].fin();SO.cierra();V?.fin();document.body.classList.remove('CA_ON');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});};
   LO(document,'contentUnload',FIN,{once:true});
   const mob=matchMedia('(pointer:coarse)').matches,tope=mob?1:2,TO=()=>J.classList.contains('CA_TO');
   const man=LS('CA_Q'),n0=man!=null?+man:LS('perf')==='low'||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?0:LS('CA_A')!=null?min(tope,+LS('CA_A')):1;
@@ -260,7 +259,7 @@ export async function CA1(J){
   LO(cv,'webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(id);});LO(cv,'webglcontextrestored',()=>{ul=0;id=requestAnimationFrame(cuadro);});
   await new Promise(r=>setTimeout(r,60));if(fin)return FIN;
   F=OB1(FI1(NI[0]()));nivel(0);await Promise.all([V.listo(),quien()]);if(fin)return FIN;
-  id=requestAnimationFrame(cuadro);cg.remove();menu(ini?'Te invitaron a la sala '+ini:'');
+  id=requestAnimationFrame(cuadro);cg.remove();fin||window.__BG1?.(0);menu(ini?'Te invitaron a la sala '+ini:'');
   FIN.z={V,VV,RR,juega,versus,menu,abre,rio,gana,suma,GE,TA,TK,PG,RE1,MK,mis,cam,VZ,SO,PA,nivel,dato,llega,manda,EV,ctl,get F(){return F;},get R(){return R;},get modo(){return modo;},get sala(){return sala;},get solo(){return solo;},get nv(){return nv;},get n(){return eN;},get yo(){return yo;},get vs(){return vs;},get esc(){return esc;},get pts(){return pts;},set auto(f){auto=f;}};
   return FIN;
 }

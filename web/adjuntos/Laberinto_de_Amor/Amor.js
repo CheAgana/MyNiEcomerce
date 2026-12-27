@@ -26,11 +26,10 @@ export async function LA1(J){
   try{const x=JSON.parse(LS('LA_P'));if(x&&typeof x==='object')for(const[k,v]of Object.entries(x))if(+k>0&&+k<1e4&&v>0)pr[+k|0]=+v;}catch(e){}
   const LO=(o,e,f,q)=>{o.addEventListener(e,f,q);LI0.push(()=>o.removeEventListener(e,f,q));};
   const cg=J.querySelector('.LA_K'),cv=el('canvas','LA_C'),hu=el('div','LA_H'),me=el('div','LA_M'),c=cv.getContext('2d',{alpha:false});J.prepend(cv);J.append(hu,me);
-  const vd=document.getElementById('bg-video');vd?.pause();
   const Bt=(c,t,n,f)=>{const b=el('button','LA_B '+c,t);b.type='button';b.setAttribute('aria-label',n);b.onclick=()=>{b.blur();f();};return b;};
   const H={ni:el('div','LA_NI'),co:el('div','LA_CO'),no:el('div','LA_NO'),av:el('div','LA_AV'),ay:el('div','LA_AY'),rx:el('div','LA_RX')},bv=Bt('LA_BV','🎤','Microfono',()=>voz()),bf=Bt('LA_BF','','Dejar una flor',()=>flor(yo));H.no.setAttribute('aria-live','polite');
   RX.forEach((r,i)=>H.rx.append(Bt('',r,'Reaccion '+(i+1),()=>mimo(i))));hu.append(H.ni,H.co,H.no,H.av,H.ay,H.rx,bf,Bt('LA_BM','⚙️','Menu',()=>opciones()),Bt('LA_BC','💬','Chat',()=>charla()),bv,Bt('LA_BJ','🧑','Jugadores',()=>jugadores()));
-  const FI=()=>{if(fin)return;fin=true;vd?.play().catch(()=>{});cancelAnimationFrame(id);LI0.forEach(f=>f());au.pause();au.removeAttribute('src');VZ.fin();R?.fin();SO.cierra();document.body.classList.remove('LA_ON');};
+  const FI=()=>{if(fin)return;fin=true;cancelAnimationFrame(id);LI0.forEach(f=>f());au.pause();au.removeAttribute('src');VZ.fin();R?.fin();SO.cierra();document.body.classList.remove('LA_ON');};
   LO(document,'contentUnload',FI,{once:true});
   const au=new Audio();au.loop=true;au.volume=.35;
   const musica=()=>{if(LS('LA_M')==='0'||document.hidden&&(solo||loc)||!SO.salida)return au.pause();const m=TE[L.te].m;if(mk!==m){mk=m;au.src='/web/recursos/audio/'+m+'.mp3';}au.play().catch(()=>{});};
@@ -211,5 +210,5 @@ export async function LA1(J){
   LO(document,'visibilitychange',()=>{SU();musica();});
   const z1={n:0,get S(){return S;},get L(){return L;},get nv(){return nv;},get yo(){return yo;},get ga(){return ga;},get modo(){return modo;},get R(){return R;},get sala(){return sala;},get fl(){return fl;},get di(){return di;},get par(){return par;},get t0(){return t0;},get au(){return au;},pr,GE,cam,VZ,juega,nivel,pide,mimo,flor,vuelve,menu,set auto(f){auto=f;}};
   await Promise.race([document.fonts?.load("40px 'Fluent Emoji Color'",'💞🐭').catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
-  await quien();if(fin)return;demo();cg.remove();const an=String(window.__AN1||'').toUpperCase();if(RC.test(an))ini=an;menu(ini?'Toca Unirse para entrar a la sala '+ini:'');id=requestAnimationFrame(cuadro);return{fin:FI,z:z1};
+  await quien();if(fin)return;demo();cg.remove();fin||window.__BG1?.(0);const an=String(window.__AN1||'').toUpperCase();if(RC.test(an))ini=an;menu(ini?'Toca Unirse para entrar a la sala '+ini:'');id=requestAnimationFrame(cuadro);return{fin:FI,z:z1};
 }

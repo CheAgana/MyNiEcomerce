@@ -58,6 +58,10 @@ body.mob .sel,body.mob .sel *{user-select:text;-webkit-user-select:text}
 body::before{content:'';position:fixed;top:0;left:0;z-index:-1;width:100%;height:100lvh;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('recursos/fondos/wallpaper.webp') center/cover}
 #bg{position:fixed;top:0;left:0;width:100%;height:100lvh;z-index:-1;background-size:cover;background-position:center}
 video#bg-video{position:fixed;top:0;left:0;width:100%;height:100lvh;object-fit:cover;z-index:-1}
+body.BG1 #bg{background:var(--BG1) center/cover!important;animation:BG1 4s ease-out}
+body.BG1 #bg-video,body.BG0 :is(#bg,#bg-video),body.BG0::before{display:none}
+@keyframes BG1{from{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){body.BG1 #bg{animation:none}}
 .TF1{color:rgb(var(--F1))}
 body.WH1:not(.low-perf) .TF1{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .hide{display:none}

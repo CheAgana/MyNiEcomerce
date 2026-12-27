@@ -28,9 +28,8 @@ export async function NS1(J){
   cg.append(el('b','','🔦 '+JN),gc);
   const cre=()=>{const p=el('p','NS_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Modelos de Sketchfab, simplificados y con cambios: ');CR.forEach(([n,q,u],i)=>p.append(i?', ':'',n+' de ',a(q,SK+u)));p.append('. Todos ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Muebles y objetos de ',a('Poly Haven','https://polyhaven.com/'),' (CC0). Personas: ',a('Microsoft Rocketbox','https://github.com/microsoft/Microsoft-Rocketbox'),' (MIT). Sonidos: Horror Sound Effects Library de ',a('Little Robot Sound Factory','https://opengameart.org/content/horror-sound-effects-library'),' (CC BY 3.0) y rubberduck y TinyWorlds de OpenGameArt (CC0). ',a('Textos completos','/web/adjuntos/Nadie_Sale/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
-  const vd=document.getElementById('bg-video');vd?.pause();
   const FIN=()=>{
-    if(fin)return;fin=true;vd?.play().catch(()=>{});cancelAnimationFrame(id);LI0.forEach(f=>f());
+    if(fin)return;fin=true;cancelAnimationFrame(id);LI0.forEach(f=>f());
     VZ.fin();if(R)R.fin();SO.fin();if(V)V.fin();document.body.classList.remove('NS_ON');
     if(document.pointerLockElement===cv)document.exitPointerLock();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   };
@@ -450,6 +449,6 @@ export async function NS1(J){
     if(n-vis>120){vis=n;hud();}nombres();if(n-ta>66){ta=n;manda();}calidad(ms);
   };
   const espC=async()=>{for(let i=0;i<60&&V.cargando&&!fin;i++)await new Promise(r=>setTimeout(r,120));};
-  id=requestAnimationFrame(cuadro);await espC();if(fin)return FIN;cg.remove();await quien();const an=ini;menu();if(an){ini=an;menu();}
+  id=requestAnimationFrame(cuadro);await espC();if(fin)return FIN;cg.remove();fin||window.__BG1?.(0);await quien();const an=ini;menu();if(an){ini=an;menu();}
   FIN.z={CO:D.c.co,get CS(){return CS;},get LT(){return LT;},get RU(){return RU;},get som(){return som;},set som(v){som=v;},get nt(){return nt;},HI,NO,leeN,diario,prende,forcejea,get yo(){return yo;},get ES(){return ES;},get jf(){return jf;},get R(){return R;},get us(){return us;},V,O,M,B,GE,AR,PO,PU,cam,accion,muere,revive,jala,lanza,dano,dato,llega,inicia,SO,VZ,get modo(){return modo;}};return FIN;
 }
