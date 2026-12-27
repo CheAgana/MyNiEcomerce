@@ -1,9 +1,9 @@
 const{floor,abs,min,max,hypot,sin,cos,PI,atan2,random:RN}=Math,CL=(v,a,b)=>max(a,min(b,v)),AN=a=>atan2(sin(a),cos(a));
 export const HT={av:.75,fin:1.35,r:1.75};
 export function HU1(L,so,ini){
-  const{W,D}=L,N=W*D,h=new Int16Array(N),ok=new Uint8Array(N),ds=new Int32Array(N),Q=new Int32Array(N);let su=1,tq=0;
+  const{W,D}=L,mr=L.pl?1:2,N=W*D,h=new Int16Array(N),ok=new Uint8Array(N),ds=new Int32Array(N),Q=new Int32Array(N);let su=1,tq=0;
   const mapa=()=>{su=0;for(let z=0;z<D;z++)for(let x=0;x<W;x++){let r=-1;for(let y=1;y<14&&r<0;y++)if(so(x,y-1,z)&&!so(x,y,z)&&y>L.ag+1){let f=1;while(f<13&&!so(x,y+f,z))f++;if(f>=13)r=y;}h[x+W*z]=r;}
-    for(let z=0;z<D;z++)for(let x=0;x<W;x++){const k=x+W*z;let v=h[k]>=0?1:0;for(let j=-2;v&&j<3;j++)for(let i=-2;i<3;i++){const X=x+i,Z=z+j;if(X<0||Z<0||X>=W||Z>=D||h[X+W*Z]<0||abs(h[X+W*Z]-h[k])>3){v=0;break;}}ok[k]=v;}};
+    for(let z=0;z<D;z++)for(let x=0;x<W;x++){const k=x+W*z;let v=h[k]>=0?1:0;for(let j=-mr;v&&j<=mr;j++)for(let i=-mr;i<=mr;i++){const X=x+i,Z=z+j;if(X<0||Z<0||X>=W||Z>=D||h[X+W*Z]<0||abs(h[X+W*Z]-h[k])>3){v=0;break;}}ok[k]=v;}};
   const cer=(x,z)=>{x=CL(floor(x),0,W-1);z=CL(floor(z),0,D-1);for(let r=0;r<14;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(max(abs(i),abs(j))!==r)continue;const X=x+i,Z=z+j;if(X>=0&&Z>=0&&X<W&&Z<D&&ok[X+W*Z])return X+W*Z;}return -1;};
   const paso=(a,b)=>abs(h[a]-h[b])<=2;
   const ruta=(q,gx,gz)=>{const a=cer(q.x,q.z),b=cer(gx,gz);q.ru=[];if(a<0||b<0)return false;ds.fill(-1);let n=0,t=0;Q[n++]=b;ds[b]=0;while(t<n&&ds[a]<0){const k=Q[t++],x=k%W;for(const d of[x?-1:0,x<W-1?1:0,-W,W]){const e=k+d;if(!d||e<0||e>=N||!ok[e]||ds[e]>=0||!paso(e,k))continue;ds[e]=ds[k]+1;Q[n++]=e;}}

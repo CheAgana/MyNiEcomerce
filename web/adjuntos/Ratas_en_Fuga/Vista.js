@@ -87,7 +87,7 @@ export function VI1(cv,gl,niv,MO){
       tm+=dt;ag.material.uniforms.t.value=tm;let k=0;for(const i of su){su.delete(i);const x=i%(C*8),y=floor(i/(C*8))%(C*8),z=floor(i/(C*C*64));troz(x,y,z);if(++k>=3)break;}
       let vi=0;for(let i=0;i<NP;i++){const p=pv[i];if(!p)continue;vi=1;if((p.t-=dt)<0){pv[i]=null;px[i*3+1]=-999;continue;}p.y-=p.g*dt;px[i*3]+=p.x*dt;px[i*3+1]+=p.y*dt;px[i*3+2]+=p.z*dt;}if(vi)pg1.attributes.position.needsUpdate=true;
       if(so.castShadow&&fo){const q=L.hu?30:L.m?20:fo.r;const c=so.shadow.camera;if(c.right!==q){c.left=c.bottom=-q;c.right=c.top=q;c.far=120;c.updateProjectionMatrix();}const X=Math.round(fo.x),Y=Math.round(fo.y),Z=Math.round(fo.z);so.target.position.set(X,Y,Z);so.position.set(X-14,Y+(L.m?38:26),Z+(L.m?9:34));}
-      V.casa.luces();re.render(es,ca);
+      if(ex&&L?.hu)ex.rotation.y=Math.atan2(ca.position.x-ex.position.x,ca.position.z-ex.position.z);V.casa.luces();re.render(es,ca);
     },
     info:()=>({c:re.info.render.calls,t:re.info.render.triangles,su:su.size}),
     fin(){es.traverse(o=>{o.geometry?.dispose();});TX.forEach(t=>t.dispose());re.dispose();}
