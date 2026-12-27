@@ -22,9 +22,9 @@ export async function JT1(J){
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){return null;}};
 
   fv=N1('JT_F',76,45,105);se=N1('JT_S',1,.3,3);iv=LS('JT_I')==='1'?-1:1;zo=N1('JT_D',1,.6,4);
-  J.replaceChildren();
+  const cgb=J.querySelector('.CG1')||'';J.replaceChildren();
   const cv=el('canvas','JT_C'),hu=el('div','JT_H'),me=el('div','JT_M'),cg=el('div','JT_K');
-  cg.append(el('b','','✈️ Guerra de Jets'),el('span','JT_G','Cargando'));
+  cg.append(el('b','','✈️ Guerra de Jets'),cgb);
   const cre=()=>{const p=el('p','JT_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('F-16 de ',a('Carlos.Maciel','https://sketchfab.com/3d-models/f16-c-falcon-4bc2ff75dc584af2afd0aa6bd8b79015'),', ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),', con cambios. Mapa © ',a('OpenStreetMap','https://www.openstreetmap.org/copyright'),' y edificios de Microsoft, ODbL. Cielo de ',a('Sierra Water','https://patch.gg/rehan/sierra-water'),' por Rehan. ',a('Textos completos','/web/adjuntos/Guerra_Jets/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
   const FIN=()=>{

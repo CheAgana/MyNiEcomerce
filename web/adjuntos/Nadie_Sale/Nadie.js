@@ -23,9 +23,9 @@ export async function NS1(J){
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){return null;}};
 
   try{for(const i of JSON.parse(LS('NS_HI')||'[]'))if(NO[i])HI.add(i);}catch(e){}
-  J.replaceChildren();
-  const cv=el('canvas','NS_C'),hu=el('div','NS_H'),me=el('div','NS_M'),cg=el('div','NS_K'),gc=el('span','NS_G','Cargando');
-  cg.append(el('b','','🔦 '+JN),gc);
+  const cgb=J.querySelector('.CG1')||'';J.replaceChildren();
+  const cv=el('canvas','NS_C'),hu=el('div','NS_H'),me=el('div','NS_M'),cg=el('div','NS_K');
+  cg.append(el('b','','🔦 '+JN),cgb);
   const cre=()=>{const p=el('p','NS_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Modelos de Sketchfab, simplificados y con cambios: ');CR.forEach(([n,q,u],i)=>p.append(i?', ':'',n+' de ',a(q,SK+u)));p.append('. Todos ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Muebles y objetos de ',a('Poly Haven','https://polyhaven.com/'),' (CC0). Personas: ',a('Microsoft Rocketbox','https://github.com/microsoft/Microsoft-Rocketbox'),' (MIT). Sonidos: Horror Sound Effects Library de ',a('Little Robot Sound Factory','https://opengameart.org/content/horror-sound-effects-library'),' (CC BY 3.0) y rubberduck y TinyWorlds de OpenGameArt (CC0). ',a('Textos completos','/web/adjuntos/Nadie_Sale/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
   const FIN=()=>{
@@ -38,7 +38,7 @@ export async function NS1(J){
   const man=LS('NS_Q'),n0=man!=null?+man:LS('perf')==='low'||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=2?0:LS('NS_A')!=null?min(tope,+LS('NS_A')):mob?0:1;
   const g2=cv.getContext('webgl2',{alpha:false,antialias:n0>0,powerPreference:'high-performance'});
   if(!g2){cg.replaceChildren(el('b','','Activa WebGL en tu navegador para jugar'));return FIN;}
-  const D=await CA1(v=>{gc.textContent='Cargando '+Math.round(v*100)+'%';});if(fin)return FIN;
+  const D=await CA1(()=>{});if(fin)return FIN;
   M=MP1(D.c.gr,new Uint8Array(D.a,D.o+D.c.gr.o,D.c.gr.n));const AR=D.c.ar.map(([x,z,d])=>{const s=[[0,1],[1,0],[0,-1],[-1,0]][d];return{x,z,fx:x+s[0]*.75,fz:z+s[1]*.75,a:atan2(s[0],s[1])};});
   V=VI1(cv,g2,n0,D);D.a=D.P=null;
   const med=()=>V.medida(J.clientWidth||innerWidth,J.clientHeight||innerHeight);LO(window,'resize',med);med();

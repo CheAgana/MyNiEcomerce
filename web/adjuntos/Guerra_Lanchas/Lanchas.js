@@ -18,9 +18,9 @@ export async function LN1(J){
   const T=()=>RD_T()/1e3,LO=(e,f,g,o)=>{e.addEventListener(f,g,o);LI0.push(()=>e.removeEventListener(f,g,o));},LI0=[];
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){return null;}};
 
-  J.replaceChildren();
+  const cgb=J.querySelector('.CG1')||'';J.replaceChildren();
   const cv=el('canvas','LN_C'),hu=el('div','LN_H'),me=el('div','LN_M'),cg=el('div','LN_K');
-  cg.append(el('b','','🚤 Guerra de Lanchas'),el('span','LN_G','Cargando'));
+  cg.append(el('b','','🚤 Guerra de Lanchas'),cgb);
   const cre=()=>{const p=el('p','LN_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Lancha, arboles, cielo, espuma y remolino de ',a('Sierra Water',LG),' por Rehan, con cambios. Codigo ',a('MIT y textos completos','/web/adjuntos/Guerra_Lanchas/LICENCIAS.txt'),', arte ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Tiranosaurio de ',a('Marcel Schanz','https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'),' y Uzi de ',a('creationwasteland','https://sketchfab.com/3d-models/uzi-fde60adc8aff4c61b6a8bea1f9e0743f'),', simplificados y con cambios, ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Texturas ',a('Poly Haven','https://polyhaven.com/license'),' CC0. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
   const FIN=()=>{

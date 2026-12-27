@@ -24,9 +24,9 @@ export async function CA1(J){
   let PG={n:0,k:0,t:[],p:[],s:[],sec:0},dif=CL(+(LS('CA_D')??1)|0,0,3);const RR={};try{const p=JSON.parse(LS('CA_P'));if(p&&p.n>=0)PG={n:CL(p.n|0,0,UL-1),sec:p.sec?1:0,s:Array.isArray(p.s)?p.s.map(x=>+x||0):[],k:CL(p.k|0,0,4),t:Array.isArray(p.t)?p.t.map(x=>+x||0):[],p:Array.isArray(p.p)?p.p.map(x=>x&7):[]};}catch(e){}
   const guar=()=>LS('CA_P',JSON.stringify(PG)),vib=(m,f=.6)=>{if(TO())navigator.vibrate?.(m);PA.vibra(f,Array.isArray(m)?200:m);};
 
-  J.replaceChildren();
+  const cgb=J.querySelector('.CG1')||'';J.replaceChildren();
   const cv=el('canvas','CA_C'),hu=el('div','CA_H'),me=el('div','CA_M'),cg=el('div','CA_K');
-  cg.append(el('b','','💩 Caca'),el('span','CA_G','Cargando'),cre());J.append(cv,hu,me,cg);
+  cg.append(el('b','','💩 Caca'),cgb,cre());J.append(cv,hu,me,cg);
   const H={},vi=el('div','CA_VI'),pa=el('div','CA_PN'),hp=el('div','CA_HP'),hi=el('i');hp.append(hi);
   H.ma=el('span');H.pa=el('span');H.ti=el('span','CA_TI');const f1=el('div','CA_F1');f1.append(H.ma,H.pa,H.ti);pa.append(hp,f1);
   H.ni=el('div','CA_NI');H.ra=el('div','CA_RA');H.no=el('div','CA_NO');H.no.setAttribute('aria-live','polite');H.av=el('div','CA_AV');H.je=el('div','CA_JE');H.jb=el('i');H.jn=el('span');H.je.append(H.jn,H.jb);
