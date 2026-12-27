@@ -1,7 +1,7 @@
 !function(){
 const A=window.__CFG&&window.__CFG.ads,S=document.getElementById('ad-slot');
 if(!A||!S||window.__AP1||window.__AD)return;window.__AD=1;
-let L,T;
+let L,T,D;
 function AD_L(){
   return L??=new Promise((ok,no)=>{
     const s=document.createElement('script');
@@ -14,18 +14,22 @@ function AD_P(){
   return !r.endsWith('Grilla.vr.html')&&A.p.some(p=>r.startsWith(p));
 }
 function AD_S(){
-  const r=window.__RUTA;
+  const r=window.__RUTA,d=D;
   AD_L().then(()=>{
-    if(r!==window.__RUTA||S.firstChild)return;
+    if(r!==window.__RUTA||d!==D||d.firstChild)return;
     const i=document.createElement('ins'),t=document.createElement('p');
     t.className='RD_K1';t.textContent='Anuncios';
     i.className='adsbygoogle';i.style.display='block';
-    Object.assign(i.dataset,{adClient:A.c,adFormat:'auto',fullWidthResponsive:'true'});
+    Object.assign(i.dataset,{adClient:A.c,adFormat:'auto',fullWidthResponsive:String(d===S)});
     i.dataset.adSlot=A.s; // 803221090
-    S.append(t,i);(window.adsbygoogle=window.adsbygoogle||[]).push({});
+    d.append(t,i);(window.adsbygoogle=window.adsbygoogle||[]).push({});
   }).catch(()=>{});
 }
-function AD_R(){clearTimeout(T);S.replaceChildren();if(AD_P())T=setTimeout(AD_S,500)}
+function AD_R(){
+  clearTimeout(T);D?.replaceChildren();
+  D=document.querySelector('#content #ads')||(AD_P()?S:null);
+  if(D)T=setTimeout(AD_S,500);
+}
 AD_R();
 document.addEventListener('contentLoaded',AD_R);
 }();
