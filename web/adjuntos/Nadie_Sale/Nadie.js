@@ -167,10 +167,11 @@ export async function NS1(J){
     else if(!LS('NS_TU')&&(LS('NS_TU','1'),1))aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C esconderse · Clic tira la botella',7000);
     voces();
   };
+  const H5=b=>{b.dataset.h5='next';return b;};LO(document,'h5',e=>SO.pausa(e.detail));
   const acaba=()=>{
     if(!yo)return;if(yo.oculto)sale();yo.pr=null;cierraN();J.classList.remove('NS_JU','NS_AS');SU();cierraP();TE.clear();const L=[yo,...gente()].filter(o=>!o.mira),ob=ES.as?nom(LC(ES.as)):'';
     ES.g?SO.gana():SO.pierde();const gano=ES.as===yoI()?!ES.g:yo.esc;
-    caja('fin',el('h2','',yo.mira?(ES.g?'Hubo sobrevivientes':'Nadie salio'):gano?'🎉 Ganaste':'💀 Perdiste'),el('p','',ES.g?'Alguien llego a la iglesia':T()>ES.tf?'Se acabo el tiempo, nadie salio':'Cayeron todos'),...(yo.mira?[]:[el('p','NS_CR','👣 '+floor(yo.me||0)+' m · 👁️ Te vieron '+(yo.vi||0)+(yo.vi===1?' vez':' veces')+' · 🔢 '+Object.keys(yo.cg||{}).length+' de 4 numeros'+(yo.mq?' · 🩸 '+yo.mq:''))]),...L.map(o=>{const d=el('div','NS_JG'),k=o===yo?yoI():o.id;d.append(el('span','',nom(k)),el('span','v',k===ES.as?'🔪 Asesino':o.esc?'⛪ Escapo':'🩸 No salio'));return d;}),...(ES.as&&!L.some(o=>(o===yo?yoI():o.id)===ES.as)?[el('p','','El asesino se fue de la sala')]:[]),jf==='yo'?BT('Otra partida',()=>{if(jf!=='yo')return;ES.f='espera';marca();},'RD_B1 NS_GR'):el('p','','Esperando a que '+nom(jf)+' arme otra partida'),BT('Salir de la sala',()=>{vuelve();menu();}));
+    caja('fin',Object.assign(el('div','AD_M'),{id:'ads'}),el('h2','',yo.mira?(ES.g?'Hubo sobrevivientes':'Nadie salio'):gano?'🎉 Ganaste':'💀 Perdiste'),el('p','',ES.g?'Alguien llego a la iglesia':T()>ES.tf?'Se acabo el tiempo, nadie salio':'Cayeron todos'),...(yo.mira?[]:[el('p','NS_CR','👣 '+floor(yo.me||0)+' m · 👁️ Te vieron '+(yo.vi||0)+(yo.vi===1?' vez':' veces')+' · 🔢 '+Object.keys(yo.cg||{}).length+' de 4 numeros'+(yo.mq?' · 🩸 '+yo.mq:''))]),...L.map(o=>{const d=el('div','NS_JG'),k=o===yo?yoI():o.id;d.append(el('span','',nom(k)),el('span','v',k===ES.as?'🔪 Asesino':o.esc?'⛪ Escapo':'🩸 No salio'));return d;}),...(ES.as&&!L.some(o=>(o===yo?yoI():o.id)===ES.as)?[el('p','','El asesino se fue de la sala')]:[]),jf==='yo'?H5(BT('Otra partida',()=>{if(jf!=='yo')return;ES.f='espera';marca();},'RD_B1 NS_GR')):el('p','','Esperando a que '+nom(jf)+' arme otra partida'),BT('Salir de la sala',()=>{vuelve();menu();}));
   };
 
   const mov=c=>{

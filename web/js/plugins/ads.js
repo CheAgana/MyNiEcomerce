@@ -39,7 +39,7 @@ function AD_R(){
 }
 function AD_N(){
   const d=document.querySelector('#content #ads.AD_M'),n=performance.now();
-  if(!d||d===D)return;D=d;clearTimeout(T);if(MB)return;
+  if(!d||d===D)return;D=d;clearTimeout(T);if(MB||H&&d.parentNode.querySelector('[data-h5=next]'))return;
   AD_I(d,1);
   T=setTimeout(()=>{if(d!==D||!d.isConnected)return;MT=performance.now();AD_L().then(()=>{if(d===D&&d.isConnected)AB({});}).catch(()=>{MB=1;d.replaceChildren();});},Math.max(400,MT+5000-n));
 }
