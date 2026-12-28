@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const P=Uint8Array.prototype,CN=navigator.connection||{};
 P.toHex||(P.toHex=function(){let s='';for(const x of this)s+=x.toString(16).padStart(2,'0');return s;});
 P.toBase64||(P.toBase64=function(){let s='';for(const x of this)s+=String.fromCharCode(x);return btoa(s);});

@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 (()=>{
   const C=window.__APP?JSON.parse(window.__APP.cfg()):null,U=navigator.userAgent,P=navigator.platform||'',IO=+((U.match(/OS (\d+)_\d/)||[])[1])||0,IS=/iPhone|iPad|iPod/.test(U),AN=/Android/.test(U);
   const VN=v=>String(v||'0').split('.').reduce((a,x)=>a*1000+(+x||0),0),N=!C?'':C.os==='ios'?(C.vs?'vs':''):(C.ox||C.pc&&C.rt)?'py':'';

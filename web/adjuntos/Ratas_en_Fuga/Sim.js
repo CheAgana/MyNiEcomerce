@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 export const HA=[['trepar','🧗','Trepar','Sube paredes'],['parag','☂️','Paraguas','Cae sin lastimarse'],['explo','💣','Explotar','Hace un agujero'],['frena','✋','Frenar','Nadie pasa'],['pone','🪜','Puente','Hace una escalera'],['lado','⛏️','Cavar al costado','Tunel derecho'],['diag','↘️','Cavar en diagonal','Tunel que baja'],['cava','🕳️','Cavar abajo','Pozo']];
 export const DI=[[1,0],[0,1],[-1,0],[0,-1]],TPS=15,CM=20;
 const {floor,abs,min,max,hypot,sign}=Math,TR=new Set(['anda','lado','diag','cava','pone']);

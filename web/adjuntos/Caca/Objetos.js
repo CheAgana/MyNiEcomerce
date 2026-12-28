@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{CL,NP}from'./Fisica.js';
 const{sin,cos,PI,abs,min,max,hypot,sign,floor,random:RN}=Math;
 const SU=(a,b,k)=>a+(b-a)*k;

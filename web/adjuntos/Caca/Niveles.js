@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{MP}from'./Mapas.js';
 const DE=s=>{const o=[];for(const m of s.matchAll(/(\d*)([a-z])/g))for(let i=+m[1]||1;i--;)o.push(m[2].charCodeAt(0)-97);return Uint8Array.from(o);};
 const FG=(k,n,te,f,e)=>()=>{const M=MP[k],[X,Y,w,h]=M.c,q=o=>typeof o==='number'?o:o;return NV(n,w,h,te,D=>{

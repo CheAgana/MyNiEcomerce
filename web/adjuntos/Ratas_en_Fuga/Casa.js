@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{HT}from'./Humano.js';
 const{sin,cos,PI,min,max,hypot,floor}=Math,CL=(v,a,b)=>max(a,min(b,v)),ES=8,CI={1:[0x131d30,1.9,1.7,0xa9bce6,40,170],2:[0x9fb9c9,1.35,2.5,0xfff0d0,60,190],3:[0x8d7f5c,1.2,2.1,0xffd9a0,40,160]};
 export function CS1({T,es,so,he,re,ca,niv}){

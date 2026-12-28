@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'/web/js/lib/Three/three.module.min.js';
 const B='/web/adjuntos/Guerra_Jets/',SZ=23000,N=257,M=129,PS=SZ/(M-1),TS=PS*4;
 const NV=[{k:.55},{k:.85,px:512,r:850,n:9,a:900},{k:1.2,px:1024,r:1150,n:14,a:1900}];

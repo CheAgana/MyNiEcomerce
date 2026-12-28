@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 (()=>{
   const S=/^(image\/(?!svg)|video\/|audio\/|text\/plain|application\/pdf)/i,U=new WeakMap(),C=window.__APP&&JSON.parse(window.__APP.cfg());
   window.AA2=!C||!!C.ab;

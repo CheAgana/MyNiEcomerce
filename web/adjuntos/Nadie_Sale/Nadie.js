@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{MP1,PU,PO,CL,LP,AN,HA,IT,cosas,zona}from'./Mapa.js';
 import{MO1}from'./Monstruos.js';
 import{CA1,VI1,CO}from'./Vista.js';

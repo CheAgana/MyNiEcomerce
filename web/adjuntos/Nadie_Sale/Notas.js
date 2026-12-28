@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 export const NO=[
 ['Ficha de ingreso','Hospital Santa Irene. Paciente 14: Elisa Vera, maestra de escuela, 31.\n\nLa trajeron sus hermanos. Come bien, duerme poco, no agrede. Dice que puede pasar "al otro lado" y volver. Dice que detras de cada pared hay otro lugar igual a este, pero sin nadie.\n\nDiagnostico: delirio. Tiempo de internacion: el que haga falta.\n\nDr. Samuel Rolon'],
 ['Hoja del diario de Elisa','Hoy el doctor me pidio que le describa el otro lado. Le dije: pasillos amarillos, alfombra mojada y un zumbido de luces que no se corta nunca.\n\nSe rio. Me pregunto si habia puertas.\n\nLe dije que si. Y que algunas ya estaban abiertas antes de que yo llegara.'],

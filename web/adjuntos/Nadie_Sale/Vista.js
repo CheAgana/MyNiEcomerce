@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'../../js/lib/Three/three.module.min.js';
 import{PU,PO,CL,LP,HA}from'./Mapa.js';
 const{sin,cos,PI,min,max,abs,hypot,exp,random:RN}=Math,U=u=>new URL(u,import.meta.url).href,X1=new T.Vector3(1,0,0),Y1=new T.Vector3(0,1,0),Z1=new T.Vector3(0,0,1);

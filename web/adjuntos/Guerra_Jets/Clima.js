@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'/web/js/lib/Three/three.module.min.js';
 const{sin,cos,PI,abs,min,max,hypot,exp}=Math,RW=330,VW=78;
 export const ojo=t=>[200+sin(t*.011)*2700+sin(t*.027+1)*500,cos(t*.0083)*2500+cos(t*.031)*450];

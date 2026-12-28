@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{x25519,ed25519,chacha20poly1305,sha256,hmac}from'./Noble/noble.mjs';
 import{SL_NW}from'./Salas.js';
 const TE=s=>new TextEncoder().encode(s),TD=b=>new TextDecoder().decode(b);

@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const RH = { 'Content-Type': 'application/json', 'cache-control': 'no-store' };
 
 export async function onRequestPost({ request, env }) {

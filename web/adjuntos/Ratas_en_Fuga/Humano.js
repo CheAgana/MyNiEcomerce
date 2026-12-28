@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const{floor,abs,min,max,hypot,sin,cos,PI,atan2,random:RN}=Math,CL=(v,a,b)=>max(a,min(b,v)),AN=a=>atan2(sin(a),cos(a));
 export const HT={av:.75,fin:1.35,r:1.75};
 export function HU1(L,so,ini){

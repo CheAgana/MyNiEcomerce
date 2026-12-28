@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const OWM='https://api.openweathermap.org/data/2.5';
 const GEO='https://api.openweathermap.org/geo/1.0';
 const CORS={'Content-Type':'application/json','Access-Control-Allow-Origin':'*'};

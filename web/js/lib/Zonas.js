@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const B3='0123456789bcdefghjkmnpqrstuvwxyz';
 export function GE1(a,o,n){
   const A=[-90,90],O=[-180,180];let s='',e=1,v=0,k=0;

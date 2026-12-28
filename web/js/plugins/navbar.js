@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 !function(){
 const WA_BASE="https://wa.me/595972184435?text=";
 const SHARE_ALL=true;

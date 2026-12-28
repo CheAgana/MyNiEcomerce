@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'../../js/lib/Three/three.module.min.js';
 import{NP,RA,CL}from'./Fisica.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,sqrt,floor,sign,random:RN}=Math,V3=T.Vector3,Z0=-2.3,Z1=1.25,BS='/web/adjuntos/Caca/',SU=(a,b,k)=>a+(b-a)*k;

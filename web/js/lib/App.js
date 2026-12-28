@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 (()=>{
   const Z=3<<20,M=new Map(),H=new WeakSet();
   let I=0;

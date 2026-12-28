@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{VI1,CO}from'./Vista.js';
 import{CL,nuevo,sigue,paso,rota,aire,guia,SU1}from'./Vuelo.js';
 import{SN1}from'./Sonido.js';

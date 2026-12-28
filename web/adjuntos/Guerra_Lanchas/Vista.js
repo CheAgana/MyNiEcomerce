@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import * as T from '../../js/lib/Three/three.module.min.js';
 import{atmosphere}from'/web/js/lib/Cielo.js';
 import{TN1}from'./Tirano.js';

@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import LX from'./Lix.js';
 const{max,min}=Math;
 const nu=(n,h,m,W,H,D,o)=>({n,h,m,W,H,D,ag:1,tr:[],lu:[],te:0,vel:22,tot:0,nec:0,g:new Uint8Array(W*H*D),...o});

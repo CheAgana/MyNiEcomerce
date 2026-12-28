@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{FI1,NP,RA,DT,CL}from'./Fisica.js';
 import{OB1}from'./Objetos.js';
 import{NI,TN,HI,MU,SE,VS,VA,RI}from'./Niveles.js';

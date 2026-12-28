@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'../../js/lib/Three/three.module.min.js';
 import{MD1}from'../Caca/Vista.js';
 export{MD1};

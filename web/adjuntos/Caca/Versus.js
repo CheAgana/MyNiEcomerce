@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{RA,NP,CL}from'./Fisica.js';
 import{VA}from'./Niveles.js';
 const{abs,min,max,hypot,floor,sign}=Math,ES=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x),NU=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b;

@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 (()=>{
   const B=['blossom.ditto.pub','blossom.yakihonne.com','nostr.download','blossom.data.haus'],X=/^https:\/\/([\w.-]+)\/([0-9a-f]{64})(?:\.\w{1,5})?$/;
   const Q=(u,o,t)=>fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(t),...o});

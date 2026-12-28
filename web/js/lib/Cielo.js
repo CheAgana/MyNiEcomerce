@@ -1,3 +1,4 @@
+/*! Cielo de Sierra Water - (c) 2026 Rehan and Sierra Water contributors - MIT: https://patch.gg/rehan/sierra-water - Modificado */
 import * as T from './Three/three.module.min.js';
 function rand(seed) {
   let s = seed | 0;

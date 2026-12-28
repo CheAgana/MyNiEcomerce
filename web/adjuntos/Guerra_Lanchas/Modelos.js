@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import*as T from'../../js/lib/Three/three.module.min.js';
 import{AZ,HA,SM,GT,GN}from'./Mundo.js';
 const{sin,cos,PI,max,min,hypot,sqrt,abs}=Math,U=u=>new URL(u,import.meta.url).href,ES=2.25;

@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 const RH={'content-type':'application/json','cache-control':'public,max-age=86400,stale-while-revalidate=604800'};
 const RA={'content-type':'application/vnd.android.package-archive','cache-control':'no-store'};
 const RE={'content-type':'application/json','cache-control':'no-store'};

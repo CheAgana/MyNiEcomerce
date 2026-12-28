@@ -1,3 +1,4 @@
+/*! Che Agana - (c) 2026 Weskerty - LaWiskaPY - Licencia FSS: https://cheagana.com/LICENCE.md */
 import{CL,AN,PU}from'./Mapa.js';
 const{sin,cos,atan2,hypot,min,max,abs,PI,exp}=Math;
 export const TI={
