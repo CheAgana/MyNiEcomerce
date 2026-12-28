@@ -259,7 +259,7 @@ input[type=range]:not([class]):disabled{opacity:.4;cursor:not-allowed}
 #ad-slot,#ads{max-width:800px;min-height:0;margin:24px auto}
 #ads.AD_M{flex:none;width:100%;margin:0 0 6px}
 #ads.AD_M>ins{height:100px;width:100%;overflow:hidden}
-body:not(.AD_RW) [data-h5=reward]{display:none!important}
+body.AD_RW [data-h5=reward]{display:block!important}
 :is(#ad-slot,#ads):has(ins.adsbygoogle:not([data-ad-status=unfilled])){min-height:100px}
 :is(#ad-slot,#ads):is(:empty,:has(ins[data-ad-status=unfilled])){display:none}
 :is(#ad-slot,#ads)>.RD_K1{font-size:.8125rem;width:fit-content;margin:0 auto 8px;padding:2px 12px;border-radius:var(--r-md);background:var(--RD_PN)}
