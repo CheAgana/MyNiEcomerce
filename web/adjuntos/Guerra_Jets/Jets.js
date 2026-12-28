@@ -406,7 +406,7 @@ export async function JT1(J){
     lis=el('div','JT_LI');const co=el('input');co.placeholder='Codigo de sala';co.maxLength=8;co.autocapitalize='characters';co.autocomplete='off';co.value=an;co.setAttribute('aria-label','Codigo de sala');
     const un=()=>{const c=co.value.trim().toUpperCase();if(!RC.test(c))return co.focus();juega(r=>r.entrar(c,false),'Entrando a la sala '+c);};co.onkeydown=e=>{if(e.key==='Enter')un();};
     const f=el('div','JT_F');f.append(co,BT('Unirse',un));
-    caja(el('h2','','✈️ Guerra de Jets'),...(t?[el('p','JT_ER',t)]:[]),q,BT('▶ Jugar',()=>juega(r=>r.jugar(),'Buscando partida'),'RD_B1 JT_GR'),BT('🔒 Crear sala',()=>juega(r=>r.entrar(RD_C(),false,true),'Creando sala')),f,lis,BT('⚙️ Opciones y creditos',opciones,'JT_L'));
+    caja(Object.assign(el('div','AD_M'),{id:'ads'}),el('h2','','✈️ Guerra de Jets'),...(t?[el('p','JT_ER',t)]:[]),q,BT('▶ Jugar',()=>juega(r=>r.jugar(),'Buscando partida'),'RD_B1 JT_GR'),BT('🔒 Crear sala',()=>juega(r=>r.entrar(RD_C(),false,true),'Creando sala')),f,lis,BT('⚙️ Opciones y creditos',opciones,'JT_L'));
     red().then(r=>!fin&&modo==='menu'&&lis&&r.ver(l=>pinta(l))).catch(()=>{});
   };
   const pinta=l=>{if(!lis)return;l=l.filter(x=>x.n<x.m).slice(0,5);lis.replaceChildren(...(l.length?[el('p','','Partidas abiertas')]:[]),...l.map(x=>BT(x.c+' · '+x.n+' de '+x.m,()=>juega(r=>r.entrar(x.c,true),'Entrando a la sala '+x.c))));};
@@ -432,7 +432,7 @@ export async function JT1(J){
     const tx=el('p','JT_CR','Raton: dirigir, el avion va hacia el circulo · Clic o Espacio: metralla · Clic derecho o E: misil · W: acelerar · Shift: turbo · S: freno · A, D y flechas: control directo para piruetas · C: mirar atras · Rueda: alejar la vista · Enter: chat · M: microfono · R: controlar la metralla con el raton, ahi WASD vuela, Espacio acelera y Q frena; otra vez R para volver · Esc: soltar el raton');
     const ii=el('input');ii.type='checkbox';ii.checked=iv<0;ii.onchange=()=>{iv=ii.checked?-1:1;LS('JT_I',iv<0?'1':null);};const aj=[F('Campo de vision',ra(45,105,fv,v=>{fv=v;LS('JT_F',v.toFixed(0));})),F('Sensibilidad',ra(.3,3,se,v=>{se=v;LS('JT_S',v.toFixed(2));})),F('Invertir arriba y abajo',ii),F('Distancia',ra(.6,4,zo,v=>{zo=v;LS('JT_D',v.toFixed(2));}))];const c=()=>ju?cierra():menu();
     const m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
-    caja(el('h2','',ju?'Sala '+(solo?'sin conexion':sala):'Opciones'),BT(ju?'Seguir':'Volver',c,'RD_B1 JT_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),l,...aj,m,...(ju?[BT('Salir de la partida',()=>{vuelve();menu();})]:[]),
+    caja(Object.assign(el('div','AD_M'),{id:'ads'}),el('h2','',ju?'Sala '+(solo?'sin conexion':sala):'Opciones'),BT(ju?'Seguir':'Volver',c,'RD_B1 JT_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),l,...aj,m,...(ju?[BT('Salir de la partida',()=>{vuelve();menu();})]:[]),
 tx,el('p','JT_CR','Para fijar un misil centra al enemigo hasta que el cuadro quede rojo. Para escapar de uno gira fuerte cuando este cerca. El puntito amarillo marca donde tirar.'),
       el('p','JT_CR','🎮 Mando: palanca izquierda vuela · con L1 rola · derecha apunta · R2: metralla · R1: misil · L2 (mantener): apuntar libre la metralla · X (A en Xbox): turbo · Cuadrado (X en Xbox): freno · acelera solo · L3 o R3: mirar atras · Triangulo: microfono · Start: menu · Select: jugadores'),cre());
   };

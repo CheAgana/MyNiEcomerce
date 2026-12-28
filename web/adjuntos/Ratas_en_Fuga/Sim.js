@@ -17,10 +17,11 @@ export function SM1(L,ev=()=>{},op=()=>{}){
   const caj=(r,x0,x1,y0,y1,c=0)=>{const[dx,dz]=DI[r.d],k=L.m?1:0;if(!L.m)return[c,r.x+dx*x0,r.y+y0,c?r.z-1:0,r.x+dx*x1,r.y+y1,c?r.z+1:L.D-1];
     return dx?[c,r.x+dx*x0,r.y+y0,r.z-k,r.x+dx*x1,r.y+y1,r.z+k]:[c,r.x-k,r.y+y0,r.z+dz*x0,r.x+k,r.y+y1,r.z+dz*x1];};
   const hay=(o,q)=>{for(let z=min(o[3],o[6]);z<=max(o[3],o[6]);z++)for(let y=min(o[2],o[5]);y<=max(o[2],o[5]);y++)for(let x=min(o[1],o[4]);x<=max(o[1],o[4]);x++){if(x<0||z<0||x>=L.W||z>=L.D||y<0||y>=L.H){if(q===3&&(x<0||z<0||x>=L.W||z>=L.D))return true;continue;}const v=L.g[x+L.W*(y+L.H*z)];if(q===3?DU(v):v>0)return true;}return false;};
-  const S={R:[],T:0,sal:0,mue:0,ha:[...L.ha],vel:L.vel,sp:0,cu:0,nuke:0,ins:L.ins||[L.in],ous:L.ous||[L.ou],pz:L.pz||[],so,tr:L.tr.map(t=>({...t,c:0})),
+  const S={R:[],T:0,sal:0,mue:0,ha:[...L.ha],vel:L.vel,sp:0,cu:0,nuke:0,pr:0,ins:L.ins||[L.in],ous:L.ous||[L.ou],pz:L.pz||[],so,tr:L.tr.map(t=>({...t,c:0})),
     nace(o={}){const e=S.ins[S.cu%S.ins.length],r={i:S.R.length,x:e[0],y:e[1],z:e[2],d:e[3],j:'cae',c:0,f:0,tr:0,pa:0,ex:0,n:0,v:1,...o};S.R.push(r);return r;},
     bien(r,h){if(!r||!r.v)return false;if(h===0)return!r.tr;if(h===1)return!r.pa;if(h===2)return!r.ex;const j=HA[h][0];return TR.has(r.j)&&r.j!==j;},
     da(i,h,lib){const r=S.R[i];if(!HA[h]||!S.bien(r,h)||!lib&&!(S.ha[h]>0))return false;if(!lib)S.ha[h]--;if(h===0)r.tr=1;else if(h===1)r.pa=1;else if(h===2)r.ex=TPS*3;else{r.j=HA[h][0];r.c=0;r.n=0;}ev('orden',r.x,r.y,r.z,h);return true;},
+    mas(m){if(S.pr>=3)return false;S.pr++;L.ha.forEach((n,i)=>{if(n>0&&m>>i&1)S.ha[i]++;});return true;},
     moja(x,y){for(const p of S.pz)if(x>=p[0]&&x<=p[2]&&y+1>=p[1]&&y<=p[3])return true;return false;},
     muere(r,k){if(!r.v)return;r.v=0;r.j=k;S.mue++;ev('muere',r.x,r.y,r.z,k,r);},
     boom(r){S.muere(r,'boom');pl(r,[9,r.x,r.y+1,r.z,4,0,0]);ev('boom',r.x,r.y,r.z);},
@@ -71,7 +72,7 @@ export function SM1(L,ev=()=>{},op=()=>{}){
   return S;
 }
 export function CL1(L,log,T,ev){const S=SM1(L,ev);let k=0;while(S.T<T){while(k<log.length&&log[k][0]<=S.T)OR(S,log[k++]);S.paso();}return S;}
-export const OR=(S,o)=>{if(o[1]==='h')S.da(o[2],o[3]);else if(o[1]==='v')S.vel=max(4,min(60,S.vel+(o[2]>0?-4:4)));else if(o[1]==='n'){S.nuke=1;S.cu=1e3;}};
+export const OR=(S,o)=>{if(o[1]==='h')S.da(o[2],o[3]);else if(o[1]==='v')S.vel=max(4,min(60,S.vel+(o[2]>0?-4:4)));else if(o[1]==='m')S.mas(o[2]);else if(o[1]==='n'){S.nuke=1;S.cu=1e3;}};
 export function JU1(L,S,ev=()=>{}){
   const so=S.so,A=.42,AL=1.75;
   const P={x:L.in[0]+.5,y:L.in[1],z:L.in[2]+.5,vx:0,vy:0,vz:0,a:-L.in[3]*Math.PI/2,s:false,tr:0,pa:0,fr:0,ex:0,v:1,h:L.in[1],r:null,tre:0,sa:0,j:'anda',ot:[]};
