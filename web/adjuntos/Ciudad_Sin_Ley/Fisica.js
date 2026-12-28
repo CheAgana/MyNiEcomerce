@@ -14,26 +14,33 @@ export function anda(M,p,m,dt){
   if(p.aire||p.y>h+.5){p.aire=1;p.vy-=15*dt;p.y+=p.vy*dt;if(p.y<=h){p.y=h;if(p.vy<-12.5)p.ulp=(-p.vy-11.5)*8;p.vy=0;p.aire=0;}}else{p.y+=(h-p.y)*min(1,dt*16);p.vy=0;}
 }
 const golpe=(M,v,dt,T,L=T.d[2]/2-T.d[0]/2,r=T.d[0]*.5)=>{
-  v.im=0;const s=sin(v.yaw),c=cos(v.yaw),N=L>3.2?[1,0,-1]:[1,-1];for(const e of N){const x=v.x+s*L*e,z=v.z+c*L*e;q0.x=x;q0.z=z;if(!M.empuja(q0,v.y+.15,T.d[1]*.7,r))continue;const dx=q0.x-x,dz=q0.z-z;v.x+=dx;v.z+=dz;const n=hypot(dx,dz)||1,nx=dx/n,nz=dz/n,im=-(v.vx*nx+v.vz*nz);v.yaw+=CL((dx*c-dz*s)*e*.09,-.07,.07);if(im>0){v.vx+=nx*im*1.2;v.vz+=nz*im*1.2;v.im=max(v.im,im);}}return v.im;
+  v.im=0;const s=sin(v.yaw),c=cos(v.yaw),N=L>3.2?[1,0,-1]:[1,-1];for(const e of N){const x=v.x+s*L*e,z=v.z+c*L*e;q0.x=x;q0.z=z;if(!M.empuja(q0,v.y+.15,T.d[1]*.7,r,v))continue;const dx=q0.x-x,dz=q0.z-z;v.x+=dx;v.z+=dz;const n=hypot(dx,dz)||1,nx=dx/n,nz=dz/n,im=-(v.vx*nx+v.vz*nz);v.yaw+=CL((dx*c-dz*s)*e*.09,-.07,.07);if(im>0){v.vx+=nx*im*1.2;v.vz+=nz*im*1.2;v.im=max(v.im,im);}}return v.im;
 };
+const AG={super:1.5,deportivo:1.35,electrico:1.25,bus:.9,escolar:.9,camion:.85,mudanza:.85,correo:.9},GR=9.8,ft=a=>sin(1.45*Math.atan(9*a));
 export function rueda(M,v,m,dt){
-  const T=VT[v.t],mo=T.k==='m',ta=T.k==='t',s=sin(v.yaw),c=cos(v.yaw);let u=(v.vx||0)*s+(v.vz||0)*c,l=(v.vx||0)*c-(v.vz||0)*s;const muerto=v.roto,g=muerto?0:m.g;
-  v.s=(v.s||0)+(CL(m.s||0,-1,1)-(v.s||0))*min(1,dt*(6-min(3,abs(u)*.07)));
+  const T=VT[v.t],mo=T.k==='m',ta=T.k==='t',s=sin(v.yaw),c=cos(v.yaw);let u=(v.vx||0)*s+(v.vz||0)*c,l=(v.vx||0)*c-(v.vz||0)*s;const muerto=v.roto,g=muerto?0:m.g,u0=u;
+  v.s=(v.s||0)+(CL(m.s||0,-1,1)-(v.s||0))*min(1,dt*(7-min(3.6,abs(u)*.08)));
   if((v.tc=(v.tc||0)-dt)<0){v.tc=.25;const q=M.cal.calle(v.x,v.z);v.tie=!(q&&q.d<2.6);}
+  let ax=0,ay=0;
   if(!v.aire){
-    const vm=T.v*(v.tie&&!ta?.68:1)*(v.hp<T.hp*.25?.7:1);
-    if(g>0)u+=(u<-.5?20:T.ac*max(0,1-(u/vm)**2)*(1+.5*max(0,1-u/12)))*g*dt;else if(g<0)u+=(u>.6?22:T.ac*.7*max(0,1-(u/9)**2))*g*dt;else u-=Math.sign(u)*min(abs(u),(1.5+abs(u)*.05)*dt);
-    if(u>vm)u-=(u-vm)*min(1,dt*1.2);if(m.f)u-=Math.sign(u)*min(abs(u),7*dt);if(m.q)u-=Math.sign(u)*min(abs(u),28*dt);u-=sin(v.pi||0)*9*dt;
-    const ba=T.d[2]*.6,am=(mo?.62:.6)/(1+abs(u)*abs(u)/(mo?190:150)),li=(m.f?15:mo?15:v.t==='super'?15:11)/max(3,abs(u));let w=ta?v.s*1.15*(u<-1?-1:1):CL(u*tan(am*v.s)/ba,-li,li)*(m.f?1.35:1);if(ta&&abs(g)<.1&&abs(u)<.3&&!m.s)w=0;
-    v.w=(v.w||0)+(w-(v.w||0))*min(1,dt*8);l*=exp(-dt*(m.f?1.5:v.tie?5:8));
-    if((v.der=abs(l)>2.4&&abs(u)>4||m.f&&abs(u)>7)&&0);
+    const vm=T.v*(v.tie&&!ta?.72:1)*(v.hp<T.hp*.25?.7:1),mu=(mo?1.35:AG[v.t]||1.12)*(v.tie&&!ta?.66:1)*(1-.28*(M.u?.uMo.value||0))*GR,fr=g<0&&u>.6||g>0&&u<-.5;
+    if(fr)u-=Math.sign(u)*min(abs(u),mu*.95*abs(g)*dt);else if(g>0)u+=min(mu*.62,T.ac*(1+.35*max(0,1-u/14))*max(0,1-(u/vm)**2))*g*dt;else if(g<0)u+=T.ac*.7*max(0,1-(u/9)**2)*g*dt;else u-=Math.sign(u)*min(abs(u),(1.1+abs(u)*.045)*dt);
+    if(u>vm)u-=(u-vm)*min(1,dt*1.2);if(m.f)u-=Math.sign(u)*min(abs(u),mu*.42*dt);if(m.q)u-=Math.sign(u)*min(abs(u),mu*1.1*dt);u-=sin(v.pi||0)*GR*dt;
+    const ba=T.d[2]*.58,a=ba*.5,au=abs(u),am=(mo?.62:.62)/(1+au*au/(mo?260:420));
+    if(ta){const w=v.s*1.15*(u<-1?-1:1);v.w=(v.w||0)+((abs(g)<.1&&au<.3&&!m.s?0:w)-(v.w||0))*min(1,dt*8);l*=exp(-dt*9);}
+    else{const k=mo?0:CL((au-3.5)/4,0,1),wk=CL(u*tan(am*v.s)/ba,-mu/max(3,au),mu/max(3,au)),lk=l*exp(-dt*9),wv=(v.w||0)+(wk-(v.w||0))*min(1,dt*10);
+      if(k>0){let w=v.w||0,L=l;const n=2,h=dt/n;let di=am*v.s;if(!m.f){const f=CL(atan2(L+a*w,au),-.55,.55)*(u<0?-1:1);di=CL(di-CL(atan2(L,au),-.5,.5)*(abs(m.s||0)>.2&&m.s*L>0?0:.5),f-.15,f+.15);};const sg=u<0?-1:1,ca=CL(g*(fr?.25:T.ac/mu),-.6,.6),rt=(m.f?.42:Math.sqrt(1-ca*ca)*1.13);for(let i=0;i<n;i++){const F=-mu*ft(atan2(L+a*w,au)-di*sg),B=-mu*rt*ft(atan2(L-a*w,au));L+=((F+B)*.5-u*w)*h;w+=(F-B)*.5*a/(a*a*1.05)*h;w*=1-1.1*h;}
+        ay=(L-l)/dt+u*w;l=lk+(L-lk)*k;v.w=wv+(w-wv)*k;u-=Math.sign(u)*min(abs(u),abs(l)*.1*dt);}else{v.w=wv;l=lk;ay=u*wv;}}
+    v.der=abs(l)>2.2&&au>4||m.f&&au>6||m.q&&au>9;
   }else v.w=(v.w||0)*(1-dt*.5);
-  v.v=u;v.yaw=AN(v.yaw+v.w*dt);const S=sin(v.yaw),C=cos(v.yaw);if(v.aire){}else{v.vx=S*u+C*l;v.vz=C*u-S*l;}v.x+=v.vx*dt;v.z+=v.vz*dt;golpe(M,v,dt,T);
+  ax=(u-u0)/max(dt,.004);v.v=u;v.yaw=AN(v.yaw+v.w*dt);const S=sin(v.yaw),C=cos(v.yaw);if(!v.aire){v.vx=S*u+C*l;v.vz=C*u-S*l;}v.x+=v.vx*dt;v.z+=v.vz*dt;golpe(M,v,dt,T);
   const L=T.d[2]*.32,W=T.d[0]*.4,y=v.y,A=M.piso(v.x+S*L+C*W,y,v.z+C*L-S*W,.8),B=M.piso(v.x+S*L-C*W,y,v.z+C*L+S*W,.8),D=M.piso(v.x-S*L+C*W,y,v.z-C*L-S*W,.8),E=M.piso(v.x-S*L-C*W,y,v.z-C*L+S*W,.8);
   const h=v.piso=max((A+B+D+E)/4,M.piso(v.x,y,v.z,.8)-.05);v.vy=v.vy||0;
-  if(v.aire){v.vy-=16*dt;v.y+=v.vy*dt;if(v.y<=h){v.y=h;if(v.vy<-11)v.im=max(v.im,-v.vy*.9);v.caido=v.vy;v.vy=0;v.aire=0;}}
-  else{const o=v.y;if(v.y>h+.55){v.aire=1;v.vy=min(6,v.uy||0);}else{v.y+=(h-v.y)*min(1,dt*18);v.uy=(v.uy||0)*.6+.4*CL((v.y-o)/max(dt,.004),-9,9);}}
-  if(!v.aire){const f=min(1,dt*10),pi=CL(atan2(A+B-D-E,4*L),-.8,.8),ro=CL(atan2(A+D-B-E,4*W),-.6,.6),k=v.w*u;v.pi=(v.pi||0)+(pi+(mo?0:CL(-g*u*.0008,-.03,.03))-(v.pi||0))*f;v.ro=(v.ro||0)+((mo?-CL(atan2(k,9.8),-.85,.85):ro*-1+CL(k*.0055,-.07,.07))*1-(v.ro||0))*min(1,dt*7);}
+  if(v.aire){v.vy-=16*dt;v.y+=v.vy*dt;if(v.y<=h){v.y=h;v.sy=min(0,v.vy)*.55;if(v.vy<-11)v.im=max(v.im,-v.vy*.9);v.caido=v.vy;v.vy=0;v.aire=0;}}
+  else{const o=v.y;if(v.y>h+.55||(v.uy||0)>2.4&&v.y>h+.1){v.aire=1;v.vy=min(7,v.uy||0);}else{v.y+=(h-v.y)*min(1,dt*18);v.uy=(v.uy||0)*.6+.4*CL((v.y-o)/max(dt,.004),-9,9);}}
+  if(!v.aire){const f=min(1,dt*10),pi=CL(atan2(A+B-D-E,4*L),-.8,.8),ro=-CL(atan2(A+D-B-E,4*W),-.6,.6);v.tp1=(v.tp1||0)+(pi-(v.tp1||0))*f;v.tr1=(v.tr1||0)+(ro-(v.tr1||0))*f;
+    if(mo){v.pi=v.tp1;v.ro=(v.ro||0)+(-CL(atan2(v.w*u,9.8),-.85,.85)-(v.ro||0))*min(1,dt*7);v.dy=v.dp=v.dr=0;}}
+  if(!mo){const pe=T.d[1]>2.2?1.35:1,tr=v.aire?0:CL(ay*.0062*pe,-.085,.085),tp=v.aire?0:CL(ax*.0042*pe,-.06,.05),o=ta?14:10.5,d=ta?.7:.32,q=Math.ceil(dt/.017),e=dt/q;for(let i=0;i<q;i++){for(const[p,z,t]of[['dr','wr',tr],['dp','wp',tp],['dy','sy',0]]){v[z]=(v[z]||0)+((t-(v[p]||0))*o*o-2*d*o*(v[z]||0))*e;v[p]=CL((v[p]||0)+v[z]*e,-.16,.12);}}v.pi=(v.aire?(v.pi||0)-(v.dp||0):v.tp1||0)+(v.dp||0);v.ro=(v.tr1||0)+(v.dr||0);if(v.aire)v.pi=max(-.5,v.pi-dt*.12);}
   if(mo&&abs(u)<.6&&!v.oc?.[0])v.ro=.2;const wa=M.agua(v.x,v.z);v.hun=wa>v.y+T.d[1]*.62;
 }
 export function barco(M,v,m,dt){

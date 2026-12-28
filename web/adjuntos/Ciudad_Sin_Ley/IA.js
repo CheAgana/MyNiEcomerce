@@ -40,10 +40,10 @@ export function IA1(J){
   const maneja=(v,dt)=>{const i=v.ia,T=VT[v.t],s=sin(v.yaw),c=cos(v.yaw);let w=an(i.a,i.b),ax=NX[i.a],az=NZ[i.a],dx=NX[i.b]-ax,dz=NZ[i.b]-az,L=hypot(dx,dz)||1,t=((v.x-ax)*dx+(v.z-az)*dz)/L;const m=4+abs(v.v||0)*.55;
     if(i.n==null)i.n=sig(i.a,i.b);if(t>L-2.5){i.a=i.b;i.b=i.n;i.n=sig(i.a,i.b);return;}
     const of=w>7?w/4:1.6;let q=t+m,A=i.a,B=i.b;if(q>L&&i.n!==i.a){q-=L;A=i.b;B=i.n;}else q=min(q,L);const l=hypot(NX[B]-NX[A],NZ[B]-NZ[A])||1,ux=(NX[B]-NX[A])/l,uz=(NZ[B]-NZ[A])/l,o=A===i.a?of:(an(A,B)>7?an(A,B)/4:1.6);q=min(q,l);let tx=NX[A]+ux*q-uz*o,tz=NZ[A]+uz*q+ux*o;
-    const e=AN(atan2(tx-v.x,tz-v.z)-v.yaw);CT.s=CL(e*2.6,-1,1);let vo=i.hu>0?T.v*.6:i.mv;const an2=hypot(NX[i.n]-NX[i.b],NZ[i.n]-NZ[i.b]),gi=1-(dx*(NX[i.n]-NX[i.b])+dz*(NZ[i.n]-NZ[i.b]))/(L*an2||1);if(gi>.15)vo=min(vo,4.5+max(0,L-t)*.42/(.4+gi)+(gi<.5?3:0));vo*=1-min(.65,abs(e)*.8);
+    const e=AN(atan2(tx-v.x,tz-v.z)-v.yaw);CT.s=CL(e*2.6,-1,1);let vo=i.hu>0?T.v*.6:i.mv;const an2=hypot(NX[i.n]-NX[i.b],NZ[i.n]-NZ[i.b]),gi=1-(dx*(NX[i.n]-NX[i.b])+dz*(NZ[i.n]-NZ[i.b]))/(L*an2||1);if(!(i.hu>0)&&M.VER&&t>L-26&&t<L-an(i.a,i.b)*.4-3&&M.VER.rojo(i.b,dx/L,dz/L)){vo=min(vo,max(0,(L-an(i.a,i.b)*.5-6.5-t)*.7));i.se=1;}else i.se=0;if(gi>.15)vo=min(vo,4.5+max(0,L-t)*.42/(.4+gi)+(gi<.5?3:0));vo*=1-min(.65,abs(e)*.8);
     i.hu=(i.hu||0)-dt;let fr=0;if(!(i.hu>0)){const lim=6+abs(v.v)*1.05+T.d[2]/2;const f=(x,z,r)=>{const X=x-v.x,Z=z-v.z,a=X*s+Z*c,b=abs(X*c-Z*s);if(a>0&&a<lim+r&&b<T.d[0]/2+r*.55+.35)fr=max(fr,1-(a-T.d[2]/2-r)/lim);};for(const o of V.values())if(o!==v)f(o.x,o.z,VT[o.t].d[2]*.42);for(const p of P.values())if(!p.sen&&!p.muerto)f(p.x,p.z,.6);}
     if(fr>.05){vo=fr>.55?0:vo*(1-fr);i.es=(i.es||0)+dt;if(i.es>5&&RN()<dt*.5)J.bocina(v);}else i.es=0;
-    if(abs(v.v||0)<.7&&(vo>2||i.es>14)){i.at=(i.at||0)+dt;}else i.at=max(0,(i.at||0)-dt);if(i.at>2.2){i.re=1.5;i.at=0;i.vz=(i.vz||0)+1;if(i.vz>2&&!vis(v.x,v.z))return J.quitaV(v);}
+    if(abs(v.v||0)<.7&&(vo>2||i.es>14&&!i.se)){i.at=(i.at||0)+dt;}else i.at=max(0,(i.at||0)-dt);if(i.at>2.2){i.re=1.5;i.at=0;i.vz=(i.vz||0)+1;if(i.vz>2&&!vis(v.x,v.z))return J.quitaV(v);}
     if(i.re>0){i.re-=dt;CT.g=-.7;CT.s=-CT.s;}else CT.g=CL((vo-(v.v||0))*.5,-1,1);CT.f=0;CT.q=vo===0&&fr>.7;mueve(M,v,CT,dt);
   };
   const LV={1:[2,1],2:[4,2],3:[6,3],4:[7,3],5:[8,3]};let tp=0;

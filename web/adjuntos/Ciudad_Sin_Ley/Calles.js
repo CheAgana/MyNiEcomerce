@@ -23,7 +23,7 @@ else if(vQ.w>2.5){c=vec3(.3,.3,.3)*(.8+.3*n);}
 else{float gr=step(w,8.5);c=mix(vec3(.085,.085,.09),vec3(.2,.17,.14),gr*.75)*(.75+.5*n+.25*fi);c*=1.-.18*smoothstep(.8,.2,abs(abs(x)-w*.25))*(1.-gr);
 if(gr<.5&&vQ.w<1.5){float l=step(.45,fract(vQ.y/9.)),s=.09;if(w>13.)c=mix(c,vec3(.75,.58,.12),smoothstep(s+a,s,abs(abs(x)-.16)));else c=mix(c,vec3(.72,.7,.62),smoothstep(s+a,s,abs(x))*l);if(w>13.)c=mix(c,vec3(.72,.7,.64),smoothstep(s+a,s,abs(abs(x)-w*.25))*l);c=mix(c,vec3(.7),smoothstep(s+a,s,abs(abs(x)-w*.5+.3))*.7);}
 c=mix(c,c*.7,smoothstep(.62,.7,no(p*.13+9.))*.5);}
-vec3 v=normalize(cameraPosition-vW);gl_FragColor=vec4(ve(c*lz(vec3(0.,1.,0.))+uH*pow(1.-max(0.,v.y),5.)*.1),1.);${SAL}`});
+vec3 v=normalize(cameraPosition-vW),n1=vec3(0.,1.,0.);gl_FragColor=vec4(ve(mojo(c*(1.-.42*uMo)*lz(n1)+uH*pow(1.-max(0.,v.y),5.)*.1,n1,v,1.)),1.);${SAL}`});
   const g=new T.Group(),HE=new Map();
   const arma=k=>{const S=SG.get(k);if(!S)return null;const P=[],Q=[],I=[],YA=new Set(),y=(x,z,e)=>max(M.C.alto(x,z),e);
     const cinta=(a,b,w,an,h,t)=>{const x0=NX[a],z0=NZ[a],dx=NX[b]-x0,dz=NZ[b]-z0,L=hypot(dx,dz),n=max(1,ceil(L/9)),ux=-dz/L,uz=dx/L,e0=NY[a],e1=NY[b],pu=e0>-90&&e1>-90;for(let i=0;i<=n;i++){const f=i/n,x=x0+dx*f,z=z0+dz*f,e=pu?e0+(e1-e0)*f:-99;for(const s of[-1,0,1]){const X=x+ux*s*an/2,Z=z+uz*s*an/2;P.push(X,y(X,Z,e)+h,Z);Q.push(s*an/2,L*f,w,t);}if(i){const m=P.length/3-6;for(const o of[0,1])I.push(m+o,m+o+1,m+o+3,m+o+1,m+o+4,m+o+3);}}};
