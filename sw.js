@@ -1,4 +1,4 @@
-const V='v379';
+const V='v380';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -217,6 +217,10 @@ self.addEventListener('fetch',e=>{
   }
 
   if(e.request.method!=='GET')return;
+  if(url.origin===location.origin&&url.pathname.startsWith('/web/adjuntos/Ciudad_Sin_Ley/')){
+    if(/\.(js|css)$/.test(url.pathname))e.respondWith(fetch(e.request,{cache:'no-cache'}));
+    return;
+  }
 
   if(e.request.headers.get('range'))return;
 
