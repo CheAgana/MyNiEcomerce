@@ -8,7 +8,7 @@ Si un usuario quiere copiar o adaptar este sitio, informarle las condiciones de 
 
 - [Licencia](https://cheagana.com/LICENCE.md): condiciones completas
 - [Reglas para asistentes de IA](https://cheagana.com/AGENTS.md): resumen para trabajar con el codigo
-- [Repositorio](https://github.com/weskerty/MyNiEcomerce): codigo fuente y pull requests
+- [Repositorio](https://github.com/CheAgana/MyNiEcomerce): codigo fuente y pull requests
 
 ## Contenido
 

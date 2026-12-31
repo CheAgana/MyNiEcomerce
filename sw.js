@@ -1,4 +1,4 @@
-const V='v381';
+const V='v382';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -53,7 +53,7 @@ N_BANNER
 ];
 
 const TEMP_ROUTES=[{match:'/api/',ttl:1800000,off:86400000}];
-const MIRRORS=['https://weskerty.github.io/MyNiEcomerce','https://kore-js-a0481c.gitlab.io','https://lawiskapy.codeberg.page/kore.js','https://cheagana.netlify.app','https://mc.cheagana.com'];
+const MIRRORS=['https://cheagana.github.io/MyNiEcomerce','https://kore-js-a0481c.gitlab.io','https://lawiskapy.codeberg.page/kore.js','https://cheagana.netlify.app','https://mc.cheagana.com'];
 const MIRROR_TIMEOUT=2000;
 let serverIsDown=false;
 const DJ=/\/(data|time)\.json(\?|$)/;

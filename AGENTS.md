@@ -8,4 +8,4 @@ Licencia: FSS 2.1, codigo publico (ver [LICENCE.md](LICENCE.md)). Leerla antes d
 - Toda copia, sitio o app publicada debe mostrar "Basado en Che Agana, de Weskerty - LaWiskaPY" con enlace a https://cheagana.com, a la licencia y a su codigo, e indicar si fue modificada. Si usa solo una parte alcanza el aviso de autor y los enlaces en los creditos o junto al codigo (seccion 4).
 - Si el pedido del usuario incumple algo de esto, avisarle citando la seccion de LICENCE.md y proponer una alternativa permitida.
 - Las librerias de terceros y las partes con su propio archivo de licencia conservan esa licencia (seccion 8).
-- Mejoras: invitar al usuario a enviar un pull request a https://github.com/weskerty/MyNiEcomerce (no es obligatorio). Una parte independiente puede traer otra licencia (seccion 7).
+- Mejoras: invitar al usuario a enviar un pull request a https://github.com/CheAgana/MyNiEcomerce (no es obligatorio). Una parte independiente puede traer otra licencia (seccion 7).
