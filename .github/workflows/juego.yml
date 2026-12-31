@@ -21,7 +21,7 @@ jobs:
       - env:
           U: ${{ steps.p.outputs.base_url }}
         run: |
-          for f in *.js; do node --check --input-type=module < "$f"; done
+          for f in $(find . -name "*.js"); do node --check --input-type=module < "$f"; done
           mkdir _site; git archive HEAD | tar x -C _site; cd _site; rm -rf .github .gitignore README.md
           U="${U%/}"; sed -i "s#%URL%#https://${U#*://}#g" index.html
           node -e 'const f=require("fs"),L={};for(const n of f.readdirSync(".",{recursive:true}).sort())if(f.statSync(n).isFile())L[n]=require("crypto").createHash("sha256").update(f.readFileSync(n)).digest("hex").slice(0,16);f.writeFileSync("sw.js","self.LS="+JSON.stringify(L)+";importScripts(\"https://cheagana.github.io/MyNiEcomerce/web/js/lib/JuegoSW.js\");\n");'
