@@ -1,0 +1,4 @@
+Contact: mailto:info@cheagana.com
+Expires: 2027-12-30T00:00:00Z
+Preferred-Languages: es
+Canonical: https://cheagana.com/.well-known/security.txt
