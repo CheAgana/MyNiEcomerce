@@ -9,7 +9,7 @@ const GL_P=["web/es.html","web/blogs.html","web/search.html","web/paginas/apps.h
 const NB_SC=false;
 const NB_ROUTES=[
   {path:'web/es.html',label:'Tienda',emoji:'🛍️',r:'web/es.html web/tienda/'},
-  {path:'web/blogs.html',label:'Blog',emoji:'🔔',r:'web/blogs.html web/Blogs/'},
+  {path:'web/blogs.html',label:'Blog',emoji:'📰',r:'web/blogs.html web/Blogs/'},
   {path:'web/paginas/apps.html',label:'Apps',emoji:'🎮',r:'web/paginas/apps.html web/🧩 Apps/ web/🎮 Juegos/'},
   {path:'web/paginas/Grupos.html',label:'Eventos',emoji:'👥',r:'web/paginas/Grupos.html'},
   {path:'web/search.html',label:'Buscar',emoji:'🔍',r:'web/search.html'}
