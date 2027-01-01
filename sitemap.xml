@@ -306,6 +306,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cheagana.com/A/Estoy_Libre</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cheagana.com/A/Gestion_de_Inventario</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
