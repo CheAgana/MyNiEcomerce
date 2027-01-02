@@ -247,7 +247,7 @@ document.addEventListener('contentState',e=>{if(S.r?.isConnected&&U.tk)R(e.detai
 function V(v,pop){
   const inn=!!U.tk;
   if(inn&&v)S.v=v;
-  Q('.AG_TB').hidden=!inn;
+  Q('.AG_TB').hidden=!inn||!!S.c.solo;
   S.r.querySelectorAll('[data-v]').forEach(e=>e.hidden=inn?e.dataset.v!==S.v:e.dataset.v!=='in');
   S.r.querySelectorAll('.AG_TB button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.v));
   if(!inn)return;
@@ -307,6 +307,7 @@ function AG1(c){
   const r=document.getElementById('ag');
   if(!r)return;
   S={r,c,v:'nuevo',z:null,ok:{},e:null};const h=window.__HS1?.AG;U={tel:CK('ap_tel'),tk:CK('ap_tk'),al:CK('ap_al')};
+  if(U.tk)for(const[k,v]of[['ap_tel',U.tel],['ap_tk',U.tk],['ap_al',U.al]])if(v)SK(k,v);
   UI();c.ini?.();
   const go=()=>{r.hidden=false;U.tk?R(h,1):V()};
   if(U.tk)A('historial').then(go);else go();

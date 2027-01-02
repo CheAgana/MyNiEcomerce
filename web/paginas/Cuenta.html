@@ -1,0 +1,36 @@
+<script src="/web/js/HTMLCoreInyector.js" data-a="Cuenta" data-t="Tu Cuenta" data-d="Tu cuenta de Che Agana: una sola para vender, publicar y entrar en nuestras apps."></script>
+<h1 class="NB_TT">👤 Tu Cuenta</h1>
+<div id="ag" class="AG1" hidden>
+<div data-v="nuevo" class="GL_P1">
+<h2 id="cu-h">Entrar en Estoy Libre</h2>
+<p id="cu-t"></p>
+<p class="AG_H">Estoy Libre recibe solo un sello de cuenta verificada. Tu numero no se comparte con nadie.</p>
+<button type="button" class="view-all-button AG_GO" id="cu-go">Continuar</button>
+<p class="AG_H AG_C"><a href="#" id="cu-x">Usar otra cuenta</a></p>
+</div>
+</div>
+<script src="web/js/lib/Agregar.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),e=/^el\.([a-f0-9]{32})$/.exec(window.__AN1||'')?.[1];
+const C={
+  solo:1,pub:async()=>[],own:()=>false,fix(){},
+  vw:v=>{
+    if(v!=='nuevo')return;
+    if(!e)return AG1.V('cta');
+    $('cu-t').textContent='📞 '+AG1.U().tel;
+  },
+  ini:()=>{
+    $('cu-go').onclick=async()=>{
+      const b=$('cu-go');b.disabled=true;
+      const{ok,d}=await AG1.A('vincular');
+      b.disabled=false;
+      if(!ok)return AG1.T(d.error||'Error','err');
+      location.href='https://git.cheagana.com/EstoyLibre/#v'+d.v+'.'+e;
+    };
+    $('cu-x').onclick=x=>{x.preventDefault();document.querySelector('#ag [data-out]').click()};
+  }
+};
+window.AG1?AG1(C):window.AG_Q=C;
+})();
+</script>
