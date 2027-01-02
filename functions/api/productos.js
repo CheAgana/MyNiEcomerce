@@ -4,7 +4,7 @@ const H={'Content-Type':'application/json','Access-Control-Allow-Methods':'POST,
 
 export async function onRequest(context){
   const{request,env}=context,o=request.headers.get('origin'),HD={...H,'Access-Control-Allow-Origin':OR_1.includes(o)?o:OR_1[0]};
-  if(request.method==='OPTIONS')return new Response('',{status:204,headers:HD});
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:HD});
   if(request.method!=='POST')return new Response('',{status:405,headers:{...HD,Allow:'POST, OPTIONS'}});
   const qs=new URL(request.url).search;
   const ip=request.headers.get('cf-connecting-ip')||'';

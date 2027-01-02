@@ -2,7 +2,7 @@
 const B=new URL('../../../',import.meta.url).href,D=document,EV=(n,d)=>(D.getElementById('content')||D).dispatchEvent(new CustomEvent(n,{bubbles:true,detail:d})),CO=()=>{try{return decodeURIComponent(location.hash.slice(1)).toUpperCase();}catch(e){return'';}};
 D.body.classList.add('VD1');D.body.classList.toggle('mob',matchMedia('(pointer:coarse)').matches);
 window.__PL=Promise.resolve();window.__AN1=CO();window.__RUTA='juego';
-if(window.__APP||/CheAgana\//.test(navigator.userAgent))window.__AP1=window.__PL;
+if(window.__APP||/CheAgana(PC)?\//.test(navigator.userAgent))window.__AP1=window.__PL;
 window.__BG1=u=>{const b=D.body;b.classList.toggle('BG1',!!u);b.classList.toggle('BG0',u===0);if(u)b.style.setProperty('--BG1',`url("${new URL(u,D.baseURI)}")`);};
 window.__HS3=(k,v)=>history.pushState({...history.state,[k]:v},'');
 addEventListener('popstate',()=>EV('contentState',history.state));
