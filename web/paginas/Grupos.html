@@ -311,6 +311,7 @@
 .rv-dl{align-self:flex-start}
 @media(min-width:860px){
   #rv-d{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  #rv-d.rv-un{grid-template-columns:1fr}
   .rv-dpi{position:sticky;top:0;max-height:calc(100vh - 40px)}
   .rv-di{padding:34px 34px 34px 30px}
 }
@@ -562,12 +563,12 @@ async function AG_D(item,h){
   inf.append(AG_X('p','rv-cm',[d,gT(item,'author')].filter(Boolean).join(' · ')),AG_X('h2','rv-dh',gT(item,'title')));
   if(k)inf.append(k);
   bd.innerHTML=window.DOMPurify?DOMPurify.sanitize(desc):'';
-  const v=m?.poster&&bd.querySelector('video[poster^="https:"]');
-  if(v){v.className='rv-dpi';pw.firstChild.replaceWith(v);}
+  const v=m?m.poster&&bd.querySelector('video[poster^="https:"]'):bd.querySelector('video');
+  if(v){v.className='rv-dpi';if(!m)v.removeAttribute('poster');pw.firstChild.replaceWith(v);}
   else if(m)bd.querySelectorAll('img').forEach(i=>{if(i.src===m.src)i.remove();});
   inf.append(bd);
   if(link){const a=AG_X('a','RD_B1 rv-dl','Ver publicacion ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';inf.append(a);}
-  DD.replaceChildren(pw,inf);
+  DD.className=m||v?'':'rv-un';DD.replaceChildren(...(m||v?[pw]:[]),inf);
   DL.scrollTop=0;
   if(!DL.open&&!h){const t=Math.random();AG_HM.set(t,item);window.__HS3?.('DL',t)}
   if(!DL.open)DL.showModal();
