@@ -177,6 +177,7 @@
   };
   setTimeout(()=>window.FV3().catch(()=>{}),3000);
   const RS=async s=>{
+    while(!window.__RUTA)await new Promise(r=>setTimeout(r,50));
     const w=document.getElementById('WA1').classList,sw=navigator.serviceWorker;
     w.add('on');
     try{
