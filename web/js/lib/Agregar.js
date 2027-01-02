@@ -267,7 +267,7 @@ function UI(){
   r.insertAdjacentHTML('beforeend',`<form data-v="in" class="GL_P1"><div class="AG_K"><button type="button" class="PL1" data-m="in">Iniciar Sesion</button><button type="button" class="PL1" data-m="reg">Crear Cuenta</button></div><h2></h2>${TEL.replace('{L}','Numero de telefono').replace('{A}','username')}${pw('Contrasena','p','current-password')}${pw('Confirmar contrasena','p2','new-password',1)}<button class="view-all-button AG_GO"></button><p class="AG_H AG_C"><a href="#" data-m="rst">Olvide mi contrasena</a></p><p class="AG_H AG_C">Una sola cuenta para vender y publicar eventos</p></form>
 <div data-v="pub" class="GL_P1 AG_L"><input type="search" placeholder="Buscar por nombre o ID" autocomplete="off"><div class="AG_K"></div><div data-l></div><div data-pg></div></div>
 <div data-v="sol" class="GL_P1 AG_L"></div>
-<div data-v="cta" class="GL_P1"><div class="AG_CU"><p data-tel></p><button type="button" data-out>Cerrar Sesion</button></div><form data-f="pw"><h2>Cambiar contrasena</h2>${pw('Contrasena actual','p','current-password')}${pw('Nueva contrasena','n','new-password',1)}${pw('Confirmar nueva','n2','new-password',1)}<button class="view-all-button AG_GO">Guardar contrasena</button></form><form data-f="tel"><h2>Cambiar numero</h2>${TEL.replace('{L}','Numero nuevo').replace('{A}','off')}${pw('Contrasena actual','p','current-password')}<p class="AG_H">Confirmas enviando un mensaje desde el numero nuevo</p><button class="view-all-button AG_GO">Solicitar cambio</button></form></div>`);
+<div data-v="cta" class="GL_P1"><div class="AG_CU"><p data-tel></p><button type="button" data-out>Cerrar Sesion</button></div><p class="AG_H"><a href="#" data-out="1">Cerrar en todos los telefonos</a>, tambien en Estoy Libre</p><form data-f="pw"><h2>Cambiar contrasena</h2>${pw('Contrasena actual','p','current-password')}${pw('Nueva contrasena','n','new-password',1)}${pw('Confirmar nueva','n2','new-password',1)}<p class="AG_H">Cierra tu cuenta en los demas telefonos</p><button class="view-all-button AG_GO">Guardar contrasena</button></form><form data-f="tel"><h2>Cambiar numero</h2>${TEL.replace('{L}','Numero nuevo').replace('{A}','off')}${pw('Contrasena actual','p','current-password')}<p class="AG_H">Confirmas enviando un mensaje desde el numero nuevo</p><button class="view-all-button AG_GO">Solicitar cambio</button></form></div>`);
   const fi=Q('[data-v=in]'),fs=fi.elements,tf=fs.t.nextElementSibling;
   const MO=m=>{
     fi.dataset.m=m;const rg=m!=='in';
@@ -300,7 +300,11 @@ function UI(){
     e.preventDefault();const f=ft.elements;
     if(await VF({tipo:'numero',token:U.tk,password:f.p.value,telefonoNuevo:TN1(f.t.value)})){ft.reset();T('Cambio solicitado')}
   };
-  Q('[data-out]').onclick=async()=>{await A('logout');OUT()};
+  r.querySelectorAll('[data-out]').forEach(b=>b.onclick=async e=>{
+    e.preventDefault();const todo=!!b.dataset.out,{ok,d}=await A('logout',{todo});
+    if(todo&&!ok)return T(d?.error||'Error','err');
+    OUT();if(todo)T('Cuenta cerrada en todos los telefonos');
+  });
   Q('[data-v=pub] input').oninput=e=>{P.q=e.target.value;P.pg=0;PR()};
 }
 function AG1(c){
